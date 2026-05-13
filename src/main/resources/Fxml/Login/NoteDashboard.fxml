@@ -61,9 +61,6 @@
                     <Label fx:id="lbAlerteBadge" styleClass="pro-badge" text="0"
                            translateX="92" visible="false"/>
                 </StackPane>
-                <Button fx:id="btnMenuCalendrier" maxWidth="Infinity"
-                        onAction="#handleMenuCalendrier"
-                        styleClass="pro-menu" text="📅     Calendrier"/>
                 <Button fx:id="btnMenuParents" maxWidth="Infinity"
                         onAction="#handleMenuParents"
                         styleClass="pro-menu" text="👨‍👩‍👧     Coordonnées parents"/>

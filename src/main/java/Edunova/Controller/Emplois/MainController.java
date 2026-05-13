@@ -5,18 +5,18 @@ import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
-import javafx.scene.layout.HBox;
+import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.StackPane;
 
 public class MainController {
     private static final String LIGHT_CLASS = "light";
-    private static final String ACTIVE_CLASS = "menu-btn-active";
-    private static final String DEFAULT_CLASS = "menu-btn";
+    private static final String ACTIVE_CLASS = "pro-menu-active";
+    private static final String DEFAULT_CLASS = "pro-menu";
 
     private static boolean lightMode = false;
 
     @FXML
-    private HBox rootPane;
+    private BorderPane rootPane;
     @FXML private StackPane contentArea;
     @FXML private Button themeToggleBtn;
     @FXML private Label lblThemeLabel;
@@ -29,15 +29,33 @@ public class MainController {
 
     // Pour le retour vers le dashboard principal (utilisé par DashboardController user)
     private Parent previousRoot;
+    private String vueInitiale = "classes"; // par défaut
 
     public void setPreviousRoot(Parent root) {
         this.previousRoot = root;
     }
 
+    /** Sélectionne la vue à afficher au démarrage du module (classes, seances, etc.) */
+    public void setVueInitiale(String vue) {
+        this.vueInitiale = vue;
+        // Si on est déjà initialisé, on bascule maintenant
+        if (contentArea != null) appliquerVueInitiale();
+    }
+
     @FXML
     public void initialize() {
         appliquerTheme();
-        chargerClasses();
+        appliquerVueInitiale();
+    }
+
+    private void appliquerVueInitiale() {
+        if (vueInitiale == null) { chargerListeClasses(); return; }
+        switch (vueInitiale) {
+            case "seances":   chargerSeances();     break;
+            case "liste":     chargerListeClasses();break;
+            case "classes":
+            default:          chargerListeClasses();break;
+        }
     }
 
     @FXML
@@ -91,19 +109,10 @@ public class MainController {
 
     private void appliquerTheme() {
         if (rootPane == null) return;
-        if (lightMode) {
-            if (!rootPane.getStyleClass().contains(LIGHT_CLASS)) {
-                rootPane.getStyleClass().add(LIGHT_CLASS);
-            }
-            // Mode clair actif : label "☀ Mode clair", pill "🌙 Dark"
-            if (lblThemeLabel != null) lblThemeLabel.setText("☀  Mode clair");
-            if (themeToggleBtn != null) themeToggleBtn.setText("🌙  Dark");
-        } else {
-            rootPane.getStyleClass().remove(LIGHT_CLASS);
-            // Mode sombre actif : label "🌙 Mode sombre", pill "★ Light"
-            if (lblThemeLabel != null) lblThemeLabel.setText("🌙  Mode sombre");
-            if (themeToggleBtn != null) themeToggleBtn.setText("★  Light");
-        }
+        rootPane.getStyleClass().removeAll("root-dark", "root-light");
+        rootPane.getStyleClass().add(lightMode ? "root-light" : "root-dark");
+        if (lblThemeLabel != null) lblThemeLabel.setText(lightMode ? "☀  Mode clair" : "🌓  Mode");
+        if (themeToggleBtn != null) themeToggleBtn.setText(lightMode ? "Dark" : "Light");
     }
 
     @FXML

@@ -48,10 +48,12 @@ public class DashboardController {
     @FXML private Button btnMenuEtudiants;
     @FXML private Button btnMenuEnseignants;
     @FXML private Button btnMenuClasses;
-    @FXML private Button btnMenuEvenement;
+    @FXML private Button btnMenuEvenement;  // gardé pour rétrocompatibilité (peut être null)
     @FXML private Button btnMenuForum;
     @FXML private Button btnMenuNotes;
     @FXML private Button btnMenuCours;
+    @FXML private Button btnMenuCalendrier;
+    @FXML private Button btnMenuEmploiTemps;
 
     // NAVBAR
     @FXML private HBox      navbar;
@@ -67,7 +69,8 @@ public class DashboardController {
     @FXML private VBox       pageUsers;
     @FXML private VBox       pageEtudiants;
     @FXML private VBox       pageEnseignants;
-    @FXML private VBox       pageEvenement;
+    @FXML private VBox       pageEvenement;     // ancien nom, peut être null
+    @FXML private VBox       pageCalendrier;
     @FXML private VBox       pageForum;
     @FXML private VBox       dashContent;
 
@@ -198,11 +201,93 @@ public class DashboardController {
             configurerSession();
             configurerDate();
             appliquerTheme();
+            appliquerRestrictionsRole();
             chargerStatistiques();
             chargerTousUsers();
         } catch (Exception e) {
             System.err.println("DashboardController.initialize: " + e.getMessage());
         }
+    }
+
+    /**
+     * Applique les restrictions d'accès au menu selon le rôle de l'utilisateur connecté.
+     *
+     * - Administrateur : voit tout
+     * - Enseignant : pas d'Utilisateurs, pas d'Espace Étudiant (mais voit Espace Enseignant
+     *   qui contient la liste des cours et quiz, ainsi que Classes, Cours, Notes, Emploi, etc.)
+     * - Etudiant : sidebar limitée à Cours, Notes, Emploi du temps, Classes
+     *              (pas de Tableau de bord, pas d'Utilisateurs, pas d'Espace Étudiant ni Enseignant,
+     *               pas de Calendrier, pas de Forum)
+     * - Parent : voit uniquement Tableau de bord, Calendrier, Forum
+     */
+    private void appliquerRestrictionsRole() {
+        String role = SessionManager.getInstance().getRole();
+        if (role == null) role = "";
+
+        // par défaut Administrateur : tout visible
+        boolean voirDashboard = true;
+        boolean voirUsers = true;
+        boolean voirEspaceEtudiant = true;
+        boolean voirEspaceEnseignant = true;
+        boolean voirClasses = true;
+        boolean voirEmploiTemps = true;
+        boolean voirCalendrier = true;
+        boolean voirForum = true;
+        boolean voirNotes = true;
+        boolean voirCours = true;
+
+        switch (role) {
+            case "Enseignant":
+                voirUsers = false;
+                voirEspaceEtudiant = false;
+                break;
+            case "Etudiant":
+                // étudiant : uniquement Cours, Notes, Emploi du temps, Classes
+                voirDashboard = false;
+                voirUsers = false;
+                voirEspaceEtudiant = false;
+                voirEspaceEnseignant = false;
+                voirCalendrier = false;
+                voirForum = false;
+                break;
+            case "Parent":
+                voirUsers = false;
+                voirEspaceEnseignant = false;
+                voirEspaceEtudiant = false;
+                voirClasses = false;
+                voirEmploiTemps = false;
+                voirNotes = false;
+                voirCours = false;
+                break;
+            case "Administrateur":
+            default:
+                // tout reste visible
+                break;
+        }
+
+        masquerBouton(btnMenuDashboard, voirDashboard);
+        masquerBouton(btnMenuUsers, voirUsers);
+        masquerBouton(btnMenuEtudiants, voirEspaceEtudiant);
+        masquerBouton(btnMenuEnseignants, voirEspaceEnseignant);
+        masquerBouton(btnMenuClasses, voirClasses);
+        masquerBouton(btnMenuEmploiTemps, voirEmploiTemps);
+        masquerBouton(btnMenuCalendrier, voirCalendrier);
+        masquerBouton(btnMenuForum, voirForum);
+        masquerBouton(btnMenuNotes, voirNotes);
+        masquerBouton(btnMenuCours, voirCours);
+
+        // Pour l'étudiant, on bascule sur la page Cours par défaut au démarrage
+        if ("Etudiant".equals(role)) {
+            javafx.application.Platform.runLater(() -> handleMenuCours());
+        } else if ("Parent".equals(role)) {
+            javafx.application.Platform.runLater(() -> afficherPage("calendrier"));
+        }
+    }
+
+    private void masquerBouton(Button b, boolean visible) {
+        if (b == null) return;
+        b.setVisible(visible);
+        b.setManaged(visible);
     }
 
     //  Session
@@ -471,57 +556,59 @@ public class DashboardController {
         applyThemeToRiskStats();
         afficherCartesDerniers(dao.findAll().stream().limit(5).toList());
 
-        // PAGE ETUDIANTS
-        pageEtudiants.setStyle(
+        // PAGE ETUDIANTS (espace cours+quiz — la plupart des fx:id ont été retirés)
+        if (pageEtudiants != null) pageEtudiants.setStyle(
                 "-fx-background-color: " + bgMain + "; -fx-padding: 25;");
-        lblEtudiantsGrand.setStyle(
+        if (lblEtudiantsGrand != null) lblEtudiantsGrand.setStyle(
                 "-fx-font-size: 22; -fx-font-weight: bold;" +
                         "-fx-text-fill: " + textMain + ";");
-        lblEtudiantsSous.setStyle(
+        if (lblEtudiantsSous != null) lblEtudiantsSous.setStyle(
                 "-fx-font-size: 12; -fx-text-fill: " + textSub + ";");
-        lblCompteurEtudiants.setStyle(
+        if (lblCompteurEtudiants != null) lblCompteurEtudiants.setStyle(
                 "-fx-text-fill: " + textSub + "; -fx-font-size: 12;");
-        txtRechercheEtudiants.setStyle(
+        if (txtRechercheEtudiants != null) txtRechercheEtudiants.setStyle(
                 "-fx-background-color: " + bgCard + ";" +
                         "-fx-text-fill: " + textMain + ";" +
                         "-fx-prompt-text-fill: " + textSub + ";" +
                         "-fx-background-radius: 8; -fx-padding: 9 15;" +
                         "-fx-border-color: " + border + "; -fx-border-radius: 8;");
-        flowEtudiants.setStyle(
+        if (flowEtudiants != null) flowEtudiants.setStyle(
                 "-fx-background-color: " + bgMain + "; -fx-padding: 5;");
         applyThemeToEtudiantsStats();
 
-        // PAGE ENSEIGNANTS
-        pageEnseignants.setStyle(
+        // PAGE ENSEIGNANTS (espace cours+quiz — la plupart des fx:id ont été retirés)
+        if (pageEnseignants != null) pageEnseignants.setStyle(
                 "-fx-background-color: " + bgMain + "; -fx-padding: 25;");
-        lblEnseignantsGrand.setStyle(
+        if (lblEnseignantsGrand != null) lblEnseignantsGrand.setStyle(
                 "-fx-font-size: 22; -fx-font-weight: bold;" +
                         "-fx-text-fill: " + textMain + ";");
-        lblEnseignantsSous.setStyle(
+        if (lblEnseignantsSous != null) lblEnseignantsSous.setStyle(
                 "-fx-font-size: 12; -fx-text-fill: " + textSub + ";");
-        lblCompteurEnseignants.setStyle(
+        if (lblCompteurEnseignants != null) lblCompteurEnseignants.setStyle(
                 "-fx-text-fill: " + textSub + "; -fx-font-size: 12;");
-        txtRechercheEnseignants.setStyle(
+        if (txtRechercheEnseignants != null) txtRechercheEnseignants.setStyle(
                 "-fx-background-color: " + bgCard + ";" +
                         "-fx-text-fill: " + textMain + ";" +
                         "-fx-prompt-text-fill: " + textSub + ";" +
                         "-fx-background-radius: 8; -fx-padding: 9 15;" +
                         "-fx-border-color: " + border + "; -fx-border-radius: 8;");
-        flowEnseignants.setStyle(
+        if (flowEnseignants != null) flowEnseignants.setStyle(
                 "-fx-background-color: " + bgMain + "; -fx-padding: 5;");
         applyThemeToEnseignantsStats();
 
-        // PAGE EVENEMENT
-        pageEvenement.setStyle(
+        // PAGE EVENEMENT / CALENDRIER (peut être null si renommée)
+        if (pageEvenement != null) pageEvenement.setStyle(
                 "-fx-background-color: " + bgMain + "; -fx-padding: 25;");
-        lblEvenementGrand.setStyle(
+        if (pageCalendrier != null) pageCalendrier.setStyle(
+                "-fx-background-color: " + bgMain + "; -fx-padding: 25;");
+        if (lblEvenementGrand != null) lblEvenementGrand.setStyle(
                 "-fx-font-size: 22; -fx-font-weight: bold;" +
                         "-fx-text-fill: " + textMain + ";");
-        lblEvenementSous.setStyle(
+        if (lblEvenementSous != null) lblEvenementSous.setStyle(
                 "-fx-font-size: 12; -fx-text-fill: " + textSub + ";");
 
         // PAGE FORUM
-        pageForum.setStyle(
+        if (pageForum != null) pageForum.setStyle(
                 "-fx-background-color: " + bgMain + "; -fx-padding: 25;");
         lblForumGrand.setStyle(
                 "-fx-font-size: 22; -fx-font-weight: bold;" +
@@ -1341,6 +1428,14 @@ public class DashboardController {
         btnMod.setOnAction(e -> ouvrirFormulaire(u));
         btnDel.setOnAction(e -> supprimerUser(u));
 
+        // Restriction par rôle : seul l'Administrateur peut modifier/supprimer.
+        // Pour les autres rôles (Enseignant, Etudiant, Parent) → lecture seule.
+        String roleConnecte = SessionManager.getInstance().getRole();
+        if (!"Administrateur".equals(roleConnecte)) {
+            btnMod.setVisible(false); btnMod.setManaged(false);
+            btnDel.setVisible(false); btnDel.setManaged(false);
+        }
+
         final String c  = couleur;
         final String bg = bgCard;
         carte.setOnMouseEntered(e -> carte.setStyle(styleCarteHover(c)));
@@ -1374,6 +1469,14 @@ public class DashboardController {
     @FXML private void handleMenuEtudiants()   { afficherPage("etudiants"); }
     @FXML private void handleMenuEnseignants() { afficherPage("enseignants"); }
     @FXML private void handleMenuClasses() {
+        ouvrirModuleEmplois("classes");
+    }
+
+    @FXML private void handleMenuEmploiTemps() {
+        ouvrirModuleEmplois("seances");
+    }
+
+    private void ouvrirModuleEmplois(String vueInitiale) {
         try {
             // Sauvegarder la root actuelle pour le retour
             javafx.scene.Parent currentRoot = rootPane.getScene().getRoot();
@@ -1385,6 +1488,7 @@ public class DashboardController {
             // Passer la référence du root actuel pour permettre le retour
             Edunova.Controller.Emplois.MainController emploisController = loader.getController();
             emploisController.setPreviousRoot(currentRoot);
+            emploisController.setVueInitiale(vueInitiale);
 
             // Remplacer la scène entière par le dashboard Classes
             rootPane.getScene().setRoot(emploisRoot);
@@ -1394,7 +1498,8 @@ public class DashboardController {
             showInfo("Erreur lors de l'ouverture des Classes : " + e.getMessage());
         }
     }
-    @FXML private void handleMenuEvenement()   { afficherPage("evenement"); }
+    @FXML private void handleMenuEvenement()   { afficherPage("calendrier"); }
+    @FXML private void handleMenuCalendrier()  { afficherPage("calendrier"); }
     @FXML private void handleMenuForum()       { afficherPage("forum"); }
     @FXML private void handleMenuNotes() {
         try {
@@ -1419,6 +1524,12 @@ public class DashboardController {
     }
 
     @FXML private void handleMenuCours() {
+        // Pour l'étudiant : afficher directement Cours+Quiz dans le dashboard (vue intégrée)
+        String role = SessionManager.getInstance().getRole();
+        if ("Etudiant".equals(role)) {
+            afficherPage("etudiants");
+            return;
+        }
         try {
             // Sauvegarder la root actuelle pour le retour
             javafx.scene.Parent currentRoot = rootPane.getScene().getRoot();
@@ -1453,6 +1564,7 @@ public class DashboardController {
         if (pageEtudiants != null) { pageEtudiants.setVisible(false); pageEtudiants.setManaged(false); }
         if (pageEnseignants != null) { pageEnseignants.setVisible(false); pageEnseignants.setManaged(false); }
         if (pageEvenement != null) { pageEvenement.setVisible(false); pageEvenement.setManaged(false); }
+        if (pageCalendrier != null) { pageCalendrier.setVisible(false); pageCalendrier.setManaged(false); }
         if (pageForum != null) { pageForum.setVisible(false); pageForum.setManaged(false); }
 
         String textMenu  = isDark ? D_TEXT_MENU : L_TEXT_MENU;
@@ -1489,20 +1601,20 @@ public class DashboardController {
             }
             case "etudiants" -> {
                 if (pageEtudiants != null) { pageEtudiants.setVisible(true); pageEtudiants.setManaged(true); }
-                if (lblPageTitre != null) lblPageTitre.setText("Etudiants");
+                if (lblPageTitre != null) lblPageTitre.setText("Espace Étudiant");
                 if (btnMenuEtudiants != null) btnMenuEtudiants.setStyle(styleActif);
                 chargerTousEtudiants();
             }
             case "enseignants" -> {
                 if (pageEnseignants != null) { pageEnseignants.setVisible(true); pageEnseignants.setManaged(true); }
-                if (lblPageTitre != null) lblPageTitre.setText("Enseignants");
+                if (lblPageTitre != null) lblPageTitre.setText("Espace Enseignant");
                 if (btnMenuEnseignants != null) btnMenuEnseignants.setStyle(styleActif);
                 chargerTousEnseignants();
             }
-            case "evenement" -> {
-                if (pageEvenement != null) { pageEvenement.setVisible(true); pageEvenement.setManaged(true); }
-                if (lblPageTitre != null) lblPageTitre.setText("Evenements");
-                if (btnMenuEvenement != null) btnMenuEvenement.setStyle(styleActif);
+            case "calendrier" -> {
+                if (pageCalendrier != null) { pageCalendrier.setVisible(true); pageCalendrier.setManaged(true); }
+                if (lblPageTitre != null) lblPageTitre.setText("Calendrier");
+                if (btnMenuCalendrier != null) btnMenuCalendrier.setStyle(styleActif);
             }
             case "forum" -> {
                 if (pageForum != null) { pageForum.setVisible(true); pageForum.setManaged(true); }

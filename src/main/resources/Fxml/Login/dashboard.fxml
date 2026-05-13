@@ -83,13 +83,13 @@
                         maxWidth="Infinity"
                         onAction="#handleMenuEtudiants"
                         styleClass="pro-menu"
-                        text="🎓     Étudiants"/>
+                        text="🎓     Espace Étudiant"/>
 
                 <Button fx:id="btnMenuEnseignants"
                         maxWidth="Infinity"
                         onAction="#handleMenuEnseignants"
                         styleClass="pro-menu"
-                        text="👨‍🏫     Enseignants"/>
+                        text="👨‍🏫     Espace Enseignant"/>
 
                 <Button fx:id="btnMenuClasses"
                         maxWidth="Infinity"
@@ -97,11 +97,17 @@
                         styleClass="pro-menu"
                         text="🏫     Classes"/>
 
-                <Button fx:id="btnMenuEvenement"
+                <Button fx:id="btnMenuEmploiTemps"
                         maxWidth="Infinity"
-                        onAction="#handleMenuEvenement"
+                        onAction="#handleMenuEmploiTemps"
                         styleClass="pro-menu"
-                        text="📅     Événements"/>
+                        text="🗓     Emploi du temps"/>
+
+                <Button fx:id="btnMenuCalendrier"
+                        maxWidth="Infinity"
+                        onAction="#handleMenuCalendrier"
+                        styleClass="pro-menu"
+                        text="📅     Calendrier"/>
 
                 <Button fx:id="btnMenuForum"
                         maxWidth="Infinity"
@@ -365,39 +371,9 @@
                             </VBox>
                         </VBox>
 
-                        <!-- QUICK ACTIONS -->
+                        <!-- LAST USERS (Actions rapides retirées) -->
                         <HBox spacing="16">
 
-                            <VBox styleClass="pro-card-block"
-                                  HBox.hgrow="ALWAYS">
-
-                                <Label styleClass="pro-block-title"
-                                       text="Actions rapides"/>
-
-                                <Label styleClass="pro-block-sub"
-                                       text="Accès rapide aux fonctionnalités"
-                                       style="-fx-padding: 0 0 14 0;"/>
-
-                                <VBox spacing="10">
-
-                                    <Button maxWidth="Infinity"
-                                            onAction="#handleAjouterUser"
-                                            styleClass="pro-action-primary"
-                                            text="➕    Ajouter un utilisateur"/>
-
-                                    <Button maxWidth="Infinity"
-                                            onAction="#handleMenuEtudiants"
-                                            styleClass="pro-action-secondary"
-                                            text="🎓    Gérer les étudiants"/>
-
-                                    <Button maxWidth="Infinity"
-                                            onAction="#handleMenuForum"
-                                            styleClass="pro-action-danger"
-                                            text="💬    Ouvrir le forum"/>
-                                </VBox>
-                            </VBox>
-
-                            <!-- LAST USERS -->
                             <VBox styleClass="pro-card-block"
                                   HBox.hgrow="ALWAYS">
 
@@ -481,7 +457,7 @@
 
                 </VBox>
 
-                <!-- ══════════════ ETUDIANTS PAGE ══════════════ -->
+                <!-- ══════════════ ESPACE ÉTUDIANT PAGE ══════════════ -->
                 <VBox fx:id="pageEtudiants"
                       managed="false"
                       visible="false"
@@ -490,39 +466,15 @@
 
                     <VBox spacing="4">
                         <Label styleClass="pro-section-title"
-                               text="Gestion des Étudiants"/>
+                               text="Espace Étudiant"/>
                         <Label styleClass="pro-section-sub"
-                               text="Liste et statistiques des étudiants"/>
+                               text="Consulter les cours disponibles et passer les quiz"/>
                     </VBox>
 
-                    <!-- Stats étudiants -->
-                    <HBox fx:id="statsEtudiantsPanel" spacing="14"/>
-
-                    <HBox alignment="CENTER_LEFT" spacing="12">
-                        <TextField fx:id="txtRechercheEtudiants"
-                                   prefWidth="280"
-                                   promptText="🔍 Rechercher un étudiant..."/>
-                        <Button onAction="#handleRechercheEtudiants"
-                                styleClass="pro-action-primary"
-                                text="Rechercher"/>
-                        <Button onAction="#handleActualiserEtudiants"
-                                styleClass="pro-action-secondary"
-                                text="Actualiser"/>
-                        <Region HBox.hgrow="ALWAYS"/>
-                    </HBox>
-
-                    <Label fx:id="lblCompteurEtudiants"
-                           styleClass="pro-section-sub"
-                           text="0 étudiant(s)"/>
-
-                    <ScrollPane fitToWidth="true" VBox.vgrow="ALWAYS">
-                        <FlowPane fx:id="flowEtudiants"
-                                  hgap="15" vgap="15"
-                                  style="-fx-padding: 5;"/>
-                    </ScrollPane>
+                    <fx:include source="EspaceEtudiant.fxml" VBox.vgrow="ALWAYS"/>
                 </VBox>
 
-                <!-- ══════════════ ENSEIGNANTS PAGE ══════════════ -->
+                <!-- ══════════════ ESPACE ENSEIGNANT PAGE ══════════════ -->
                 <VBox fx:id="pageEnseignants"
                       managed="false"
                       visible="false"
@@ -531,40 +483,16 @@
 
                     <VBox spacing="4">
                         <Label styleClass="pro-section-title"
-                               text="Gestion des Enseignants"/>
+                               text="Espace Enseignant"/>
                         <Label styleClass="pro-section-sub"
-                               text="Liste et statistiques des enseignants"/>
+                               text="Liste des cours et quiz à gérer"/>
                     </VBox>
 
-                    <!-- Stats enseignants -->
-                    <HBox fx:id="statsEnseignantsPanel" spacing="14"/>
-
-                    <HBox alignment="CENTER_LEFT" spacing="12">
-                        <TextField fx:id="txtRechercheEnseignants"
-                                   prefWidth="280"
-                                   promptText="🔍 Rechercher un enseignant..."/>
-                        <Button onAction="#handleRechercheEnseignants"
-                                styleClass="pro-action-primary"
-                                text="Rechercher"/>
-                        <Button onAction="#handleActualiserEnseignants"
-                                styleClass="pro-action-secondary"
-                                text="Actualiser"/>
-                        <Region HBox.hgrow="ALWAYS"/>
-                    </HBox>
-
-                    <Label fx:id="lblCompteurEnseignants"
-                           styleClass="pro-section-sub"
-                           text="0 enseignant(s)"/>
-
-                    <ScrollPane fitToWidth="true" VBox.vgrow="ALWAYS">
-                        <FlowPane fx:id="flowEnseignants"
-                                  hgap="15" vgap="15"
-                                  style="-fx-padding: 5;"/>
-                    </ScrollPane>
+                    <fx:include source="EspaceEnseignant.fxml" VBox.vgrow="ALWAYS"/>
                 </VBox>
 
-                <!-- ══════════════ EVENEMENT PAGE ══════════════ -->
-                <VBox fx:id="pageEvenement"
+                <!-- ══════════════ CALENDRIER PAGE ══════════════ -->
+                <VBox fx:id="pageCalendrier"
                       managed="false"
                       visible="false"
                       spacing="15"
@@ -572,13 +500,13 @@
 
                     <VBox spacing="4">
                         <Label styleClass="pro-section-title"
-                               text="Événements"/>
+                               text="Calendrier"/>
                         <Label styleClass="pro-section-sub"
-                               text="Calendrier et événements scolaires"/>
+                               text="Vue mensuelle des séances, examens et événements"/>
                     </VBox>
 
                     <Label styleClass="pro-section-sub"
-                           text="Module bientôt disponible..."
+                           text="📅 Module Calendrier en cours d'intégration..."
                            style="-fx-padding: 40 0;"/>
                 </VBox>
 

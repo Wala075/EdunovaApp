@@ -55,12 +55,16 @@ public class UserFormController {
         for (String r : rolesObligatoires) {
             dao.ensureRoleExists(r);
         }
-        
+
         // Recharger les rôles depuis la BD (maintenant complets)
         roles = dao.findAllRoles();
         cbRole.getItems().clear();
+        // N'afficher QUE les 4 rôles autorisés (Administrateur, Enseignant, Etudiant, Parent)
+        java.util.Set<String> autorises = new java.util.HashSet<>(java.util.Arrays.asList(rolesObligatoires));
         for (String[] role : roles) {
-            cbRole.getItems().add(role[1]);
+            if (autorises.contains(role[1])) {
+                cbRole.getItems().add(role[1]);
+            }
         }
 
         // Validations temps réel

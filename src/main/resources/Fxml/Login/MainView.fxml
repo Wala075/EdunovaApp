@@ -1,87 +1,91 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.Label?>
-<?import javafx.scene.control.Separator?>
+<?import javafx.scene.layout.BorderPane?>
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.Region?>
 <?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.layout.VBox?>
 
-<HBox xmlns="http://javafx.com/javafx/17"
-      xmlns:fx="http://javafx.com/fxml/1"
-      fx:id="rootPane"
-      fx:controller="Edunova.Controller.Emplois.MainController"
-      prefHeight="780.0" prefWidth="1300.0" spacing="0.0"
-      stylesheets="@dashboard.css" styleClass="root-pane">
+<BorderPane fx:id="rootPane" prefHeight="760" prefWidth="1280"
+            stylesheets="@dashboard.css" styleClass="root-dark"
+            xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="Edunova.Controller.Emplois.MainController">
 
-    <!-- ═══════════════════════════════════════════
-         SIDEBAR
-         ═══════════════════════════════════════════ -->
-    <VBox prefWidth="265" styleClass="left-sidebar">
+    <!-- ══════════════ SIDEBAR ══════════════ -->
+    <left>
+        <VBox prefWidth="260" styleClass="pro-sidebar">
 
-        <!-- Logo -->
-        <VBox alignment="CENTER" styleClass="sidebar-logo-box">
-            <Label styleClass="logo-icon" text="✦"/>
-            <Label styleClass="logo-text" text="EduNova"/>
-            <Label styleClass="logo-sub" text="Gestion scolaire intelligente"/>
+            <!-- Logo -->
+            <VBox alignment="CENTER" spacing="2" style="-fx-padding: 28 20 20 20;">
+                <Label styleClass="pro-logo" text="EduNova"/>
+                <Label styleClass="pro-logo-sub" text="Classes &amp; Emploi du temps"/>
+            </VBox>
+
+            <Region styleClass="pro-sep"/>
+
+            <!-- Avatar utilisateur -->
+            <VBox alignment="CENTER" spacing="5" style="-fx-padding: 18 15;">
+                <StackPane alignment="CENTER" styleClass="pro-avatar">
+                    <Label styleClass="pro-avatar-text" text="A"/>
+                </StackPane>
+                <Label styleClass="pro-user-name" text="Administrateur"/>
+                <Label styleClass="pro-user-role" text="Module Classes"/>
+            </VBox>
+
+            <Region styleClass="pro-sep"/>
+
+            <!-- Menu de navigation -->
+            <VBox spacing="4" style="-fx-padding: 16 12;">
+                <Button fx:id="btnClasses" maxWidth="Infinity" onAction="#chargerClasses"
+                        styleClass="pro-menu-active" text="🏫     Classes"/>
+                <Button fx:id="btnListeClasses" maxWidth="Infinity" onAction="#chargerListeClasses"
+                        styleClass="pro-menu" text="📋     Liste des classes"/>
+                <Button fx:id="btnSeances" maxWidth="Infinity" onAction="#chargerSeances"
+                        styleClass="pro-menu" text="📅     Emploi du temps"/>
+                <Button fx:id="btnEnvoiEmail" maxWidth="Infinity" onAction="#chargerEnvoiEmail"
+                        styleClass="pro-menu" text="✉     Envoi Email"/>
+                <Button fx:id="btnEnseignants" maxWidth="Infinity" onAction="#chargerEmploisEnseignants"
+                        styleClass="pro-menu" text="👨‍🏫     Emplois Enseignants"/>
+            </VBox>
+
+            <Region VBox.vgrow="ALWAYS"/>
+
+            <!-- Bottom : theme toggle + retour -->
+            <VBox spacing="10" style="-fx-padding: 12 14 22 14;">
+                <HBox alignment="CENTER_LEFT" spacing="10">
+                    <Label fx:id="lblThemeLabel" styleClass="pro-theme-label" text="🌓  Mode"/>
+                    <Region HBox.hgrow="ALWAYS"/>
+                    <Button fx:id="themeToggleBtn" onAction="#toggleTheme"
+                            styleClass="pro-theme-btn" text="Light"/>
+                </HBox>
+                <Button maxWidth="Infinity" onAction="#handleDeconnexion"
+                        styleClass="pro-logout"
+                        text="🚪    Retour"/>
+            </VBox>
         </VBox>
+    </left>
 
-        <Region styleClass="sidebar-sep"/>
+    <!-- ══════════════ CONTENU PRINCIPAL ══════════════ -->
+    <center>
+        <VBox styleClass="pro-main">
 
-        <!-- Profil utilisateur -->
-        <VBox alignment="CENTER" styleClass="sidebar-profile-box">
-            <StackPane alignment="CENTER" styleClass="user-avatar">
-                <Label styleClass="user-avatar-text" text="H"/>
-            </StackPane>
-            <Label styleClass="user-name" text="Hamza Mraihi"/>
-            <HBox alignment="CENTER" spacing="6">
-                <Region styleClass="user-status-dot"/>
-                <Label styleClass="user-role" text="Administrateur"/>
-            </HBox>
-        </VBox>
-
-        <Region styleClass="sidebar-sep"/>
-
-        <!-- Navigation label -->
-        <Label styleClass="nav-section-label" text="NAVIGATION">
-            <VBox.margin><Insets top="16" left="20" bottom="6"/></VBox.margin>
-        </Label>
-
-        <!-- Menu navigation -->
-        <VBox spacing="3" style="-fx-padding: 0 12 0 12;">
-            <Button fx:id="btnClasses" maxWidth="Infinity" onAction="#chargerClasses"
-                    styleClass="menu-btn" text="🏫   Classes"/>
-            <Button fx:id="btnListeClasses" maxWidth="Infinity" onAction="#chargerListeClasses"
-                    styleClass="menu-btn" text="📋   Liste des classes"/>
-            <Button fx:id="btnSeances" maxWidth="Infinity" onAction="#chargerSeances"
-                    styleClass="menu-btn" text="📅   Emploi du temps"/>
-            <Button fx:id="btnEnvoiEmail" maxWidth="Infinity" onAction="#chargerEnvoiEmail"
-                    styleClass="menu-btn" text="✉   Envoi Email"/>
-            <Button fx:id="btnEnseignants" maxWidth="Infinity" onAction="#chargerEmploisEnseignants"
-                    styleClass="menu-btn" text="👨‍🏫   Emplois Enseignants"/>
-        </VBox>
-
-        <Region VBox.vgrow="ALWAYS"/>
-
-        <Region styleClass="sidebar-sep"/>
-
-        <!-- Footer sidebar -->
-        <VBox spacing="6" styleClass="sidebar-footer">
-            <HBox alignment="CENTER_LEFT" spacing="10" styleClass="theme-toggle-row">
-                <Label fx:id="lblThemeLabel" styleClass="theme-label" text="🌙  Mode sombre"/>
+            <!-- NAVBAR -->
+            <HBox alignment="CENTER_LEFT" spacing="14" styleClass="pro-navbar">
+                <VBox spacing="2">
+                    <Label styleClass="pro-page-title" text="Classes &amp; Emploi du temps"/>
+                    <Label styleClass="pro-page-sub" text="Gestion des classes et planning"/>
+                </VBox>
                 <Region HBox.hgrow="ALWAYS"/>
-                <Button fx:id="themeToggleBtn" onAction="#toggleTheme"
-                        styleClass="theme-pill-btn" text="★  Light"/>
             </HBox>
-            <Button maxWidth="Infinity" onAction="#handleDeconnexion" styleClass="deconnexion-btn" text="⏻   Retour"/>
+
+            <Region styleClass="pro-sep-h"/>
+
+            <!-- Container des pages -->
+            <StackPane fx:id="contentArea" VBox.vgrow="ALWAYS"
+                       style="-fx-padding: 25;"/>
+
         </VBox>
-    </VBox>
-
-    <!-- ═══════════════════════════════════════════
-         CONTENT AREA
-         ═══════════════════════════════════════════ -->
-    <StackPane fx:id="contentArea" HBox.hgrow="ALWAYS" styleClass="content-area"/>
-
-</HBox>
+    </center>
+</BorderPane>

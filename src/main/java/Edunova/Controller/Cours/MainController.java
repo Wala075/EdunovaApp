@@ -37,10 +37,8 @@ public class MainController {
 
     @FXML private Button btnMenuLive;
     @FXML private Button btnMenuPresences;
-    @FXML private Button btnMenuCoursTeacher;
-    @FXML private Button btnMenuCoursStudent;
-    @FXML private Button btnMenuQuizTeacher;
-    @FXML private Button btnMenuQuizStudent;
+    @FXML private Button btnMenuEspaceEnseignant;
+    @FXML private Button btnMenuEspaceEtudiant;   // peut être null (bouton retiré)
     @FXML private Button btnToggleTheme;
 
     private boolean darkMode = true;
@@ -52,19 +50,8 @@ public class MainController {
         this.previousRoot = root;
     }
 
-    // Styles des boutons du menu (même look que l'équipe)
-    private static final String NAV_ACTIVE =
-            "-fx-background-color: #7c3aed; -fx-text-fill: white; -fx-font-weight: bold;" +
-                    "-fx-background-radius: 8; -fx-padding: 11 15; -fx-alignment: CENTER_LEFT;" +
-                    "-fx-cursor: hand; -fx-font-size: 13;";
-    private static final String NAV_INACTIVE_DARK =
-            "-fx-background-color: transparent; -fx-text-fill: #a8a8c0;" +
-                    "-fx-background-radius: 8; -fx-padding: 11 15; -fx-alignment: CENTER_LEFT;" +
-                    "-fx-cursor: hand; -fx-font-size: 13;";
-    private static final String NAV_INACTIVE_LIGHT =
-            "-fx-background-color: transparent; -fx-text-fill: #6b6b85;" +
-                    "-fx-background-radius: 8; -fx-padding: 11 15; -fx-alignment: CENTER_LEFT;" +
-                    "-fx-cursor: hand; -fx-font-size: 13;";
+    private static final String NAV_ACTIVE_CLASS = "pro-menu-active";
+    private static final String NAV_INACTIVE_CLASS = "pro-menu";
 
     @FXML
     public void initialize() {
@@ -79,9 +66,9 @@ public class MainController {
 
     @FXML
     public void openDashboard() {
-        // Pas de Dashboard.fxml pour le module Cours, on charge CoursTeacher comme vue d'accueil
-        loadView("/Fxml/Login/CoursTeacher.fxml", "Tableau de bord — Cours",
-                "Gérer les cours et supports pédagogiques", btnMenuDashboard);
+        // Pas de Dashboard.fxml pour le module Cours, on charge l'espace enseignant comme vue d'accueil
+        loadView("/Fxml/Login/EspaceEnseignant.fxml", "Tableau de bord — Cours",
+                "Cours & Quiz — création et gestion", btnMenuDashboard);
     }
 
 
@@ -99,27 +86,15 @@ public class MainController {
     }
 
     @FXML
-    public void openCoursTeacher() {
-        loadView("/Fxml/Login/CoursTeacher.fxml", "Cours — Espace Enseignant",
-                "Gérer les cours et supports pédagogiques", btnMenuCoursTeacher);
+    public void openEspaceEnseignant() {
+        loadView("/Fxml/Login/EspaceEnseignant.fxml", "Espace Enseignant",
+                "Cours & Quiz — création et gestion", btnMenuEspaceEnseignant);
     }
 
     @FXML
-    public void openCoursStudent() {
-        loadView("/Fxml/Login/CoursStudent.fxml", "Cours — Espace Étudiant",
-                "Consulter et réviser mes cours", btnMenuCoursStudent);
-    }
-
-    @FXML
-    public void openQuizTeacher() {
-        loadView("/Fxml/Login/QuizTeacher.fxml", "Quiz — Espace Enseignant",
-                "Créer et gérer les QCM", btnMenuQuizTeacher);
-    }
-
-    @FXML
-    public void openQuizStudent() {
-        loadView("/Fxml/Login/QuizStudent.fxml", "Quiz — Espace Étudiant",
-                "Passer les quiz disponibles", btnMenuQuizStudent);
+    public void openEspaceEtudiant() {
+        loadView("/Fxml/Login/EspaceEtudiant.fxml", "Espace Étudiant",
+                "Cours & Quiz — consultation et révision", btnMenuEspaceEtudiant);
     }
 
     private void loadView(String fxml, String title, String subtitle, Button activeBtn) {
@@ -145,15 +120,17 @@ public class MainController {
     }
 
     private void setActive(Button activeBtn) {
-        String inactive = darkMode ? NAV_INACTIVE_DARK : NAV_INACTIVE_LIGHT;
         Button[] all = {btnMenuDashboard, btnMenuLive,
-                btnMenuPresences, btnMenuCoursTeacher, btnMenuCoursStudent,
-                btnMenuQuizTeacher, btnMenuQuizStudent};
+                btnMenuPresences, btnMenuEspaceEnseignant, btnMenuEspaceEtudiant};
         for (Button b : all) {
-            if (b != null) b.setStyle(inactive);
+            if (b != null) {
+                b.getStyleClass().removeAll(NAV_ACTIVE_CLASS, NAV_INACTIVE_CLASS);
+                b.getStyleClass().add(NAV_INACTIVE_CLASS);
+            }
         }
         if (activeBtn != null) {
-            activeBtn.setStyle(NAV_ACTIVE);
+            activeBtn.getStyleClass().removeAll(NAV_ACTIVE_CLASS, NAV_INACTIVE_CLASS);
+            activeBtn.getStyleClass().add(NAV_ACTIVE_CLASS);
         }
     }
 
@@ -162,76 +139,13 @@ public class MainController {
     @FXML
     public void toggleTheme() {
         darkMode = !darkMode;
-
-        // Swap aussi le CSS file pour les sous-vues (cards, tables, btn-primary, etc.)
-        // On garde TOUJOURS pro.css en plus de dark/light
-        try {
-            String css = darkMode ? "/dark.css" : "/light.css";
-            URL cssUrl   = getClass().getResource(css);
-            URL proUrl   = getClass().getResource("/pro.css");
-            if (cssUrl != null && rootPane.getScene() != null) {
-                rootPane.getScene().getStylesheets().clear();
-                rootPane.getScene().getStylesheets().add(cssUrl.toExternalForm());
-                if (proUrl != null) rootPane.getScene().getStylesheets().add(proUrl.toExternalForm());
-            }
-        } catch (Exception e) { e.printStackTrace(); }
-
-        if (darkMode) {
-            applyDarkTheme();
-            btnToggleTheme.setText(" Light");
-        } else {
-            applyLightTheme();
-            btnToggleTheme.setText(" Dark");
+        if (rootPane != null) {
+            rootPane.getStyleClass().removeAll("root-dark", "root-light");
+            rootPane.getStyleClass().add(darkMode ? "root-dark" : "root-light");
         }
-        // Re-apply nav state (active button keeps purple, others adapt)
-        Button current = findActive();
-        setActive(current);
-    }
-
-    private Button findActive() {
-        Button[] all = {btnMenuDashboard, btnMenuLive,
-                btnMenuPresences, btnMenuCoursTeacher, btnMenuCoursStudent,
-                btnMenuQuizTeacher, btnMenuQuizStudent};
-        for (Button b : all) {
-            if (b != null && b.getStyle().contains("#7c3aed") && b.getStyle().contains("white")) {
-                return b;
-            }
+        if (btnToggleTheme != null) {
+            btnToggleTheme.setText(darkMode ? "Light" : "Dark");
         }
-        return btnMenuDashboard;
-    }
-
-    private void applyDarkTheme() {
-        rootPane.setStyle("-fx-background-color: #0f0f1f;");
-        sidebar.setStyle("-fx-background-color: #1a1a2e;");
-        mainContent.setStyle("-fx-background-color: #0f0f1f;");
-        pageContainer.setStyle("-fx-background-color: #0f0f1f; -fx-padding: 25;");
-        lblPageTitre.setStyle("-fx-font-size: 26; -fx-font-weight: bold; -fx-text-fill: white;");
-        lblPageSousTitre.setStyle("-fx-font-size: 12; -fx-text-fill: #a8a8c0;");
-        lblDateHeure.setStyle("-fx-font-size: 12; -fx-padding: 0 0 0 20; -fx-text-fill: #a8a8c0;");
-        if (lblUserNom != null) {
-            lblUserNom.setStyle("-fx-font-size: 13; -fx-font-weight: bold; -fx-padding: 8 0 2 0; -fx-text-fill: white;");
-        }
-        txtRechercheGlobal.setStyle(
-                "-fx-background-color: #1a1a2e; -fx-text-fill: white;" +
-                        "-fx-prompt-text-fill: #6b6b85; -fx-background-radius: 20;" +
-                        "-fx-padding: 8 16; -fx-border-color: #2d2d4e; -fx-border-radius: 20;");
-    }
-
-    private void applyLightTheme() {
-        rootPane.setStyle("-fx-background-color: #f4f4f9;");
-        sidebar.setStyle("-fx-background-color: white;");
-        mainContent.setStyle("-fx-background-color: #f4f4f9;");
-        pageContainer.setStyle("-fx-background-color: #f4f4f9; -fx-padding: 25;");
-        lblPageTitre.setStyle("-fx-font-size: 26; -fx-font-weight: bold; -fx-text-fill: #1a1a2e;");
-        lblPageSousTitre.setStyle("-fx-font-size: 12; -fx-text-fill: #6b6b85;");
-        lblDateHeure.setStyle("-fx-font-size: 12; -fx-padding: 0 0 0 20; -fx-text-fill: #6b6b85;");
-        if (lblUserNom != null) {
-            lblUserNom.setStyle("-fx-font-size: 13; -fx-font-weight: bold; -fx-padding: 8 0 2 0; -fx-text-fill: #1a1a2e;");
-        }
-        txtRechercheGlobal.setStyle(
-                "-fx-background-color: white; -fx-text-fill: #1a1a2e;" +
-                        "-fx-prompt-text-fill: #6b6b85; -fx-background-radius: 20;" +
-                        "-fx-padding: 8 16; -fx-border-color: #e0e0ec; -fx-border-radius: 20;");
     }
 
     @FXML
@@ -242,7 +156,9 @@ public class MainController {
             return;
         }
         // Sinon, comportement par défaut : fermer la fenêtre
-        Stage stage = (Stage) sidebar.getScene().getWindow();
-        stage.close();
+        if (rootPane != null && rootPane.getScene() != null) {
+            Stage stage = (Stage) rootPane.getScene().getWindow();
+            stage.close();
+        }
     }
 }
