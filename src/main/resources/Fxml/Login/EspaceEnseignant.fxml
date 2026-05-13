@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Tab?>
+<?import javafx.scene.control.TabPane?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+      style="-fx-background-color: transparent;">
+
+    <TabPane VBox.vgrow="ALWAYS"
+             tabClosingPolicy="UNAVAILABLE"
+             style="-fx-background-color: transparent;">
+
+        <Tab text="📚 Cours">
+            <fx:include source="CoursTeacher.fxml"/>
+        </Tab>
+
+        <Tab text="📝 Quiz">
+            <fx:include source="QuizTeacher.fxml"/>
+        </Tab>
+
+    </TabPane>
+</VBox>

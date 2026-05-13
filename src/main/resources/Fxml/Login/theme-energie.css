@@ -1,0 +1,45 @@
+/* ============================================================
+   EduNova — Thème Énergie (orange/rouge)
+   ============================================================ */
+.root-pane, .app-root { -fx-background-color: #FBE9E7; }
+.left-sidebar { -fx-background-color: #BF360C; -fx-border-color: #D84315; }
+.side-icon:hover { -fx-background-color: #D84315; }
+.side-icon-active { -fx-background-color: #FFFFFF; }
+.side-icon-text { -fx-text-fill: #FFAB91; }
+.side-icon-text-active { -fx-text-fill: #BF360C; }
+.center-scroll, .center-scroll > .viewport, .center-content { -fx-background-color: #FBE9E7; -fx-background: #FBE9E7; }
+.hero-title { -fx-text-fill: #BF360C; }
+.app-title { -fx-text-fill: #BF360C; }
+.section-title { -fx-text-fill: #BF360C; }
+.card-pink, .card-peach, .card-purple, .card-mint { -fx-border-color: #FFCCBC; }
+.card-pink:hover, .card-peach:hover, .card-purple:hover, .card-mint:hover { -fx-border-color: #D84315; }
+.stat-total { -fx-border-color: #FFCCBC; }
+.stat-red { -fx-background-color: #FFCCBC; -fx-border-color: #FF8A65; }
+.btn-primary { -fx-background-color: linear-gradient(to bottom, #E64A19, #BF360C); }
+.btn-primary:hover { -fx-background-color: linear-gradient(to bottom, #F4511E, #E64A19); }
+.app-table .column-header-background { -fx-background-color: #FFCCBC; }
+.app-table .column-header .label { -fx-text-fill: #D84315; }
+.app-table .table-row-cell:selected { -fx-background-color: #FFCCBC; }
+.app-table .table-row-cell:hover { -fx-background-color: #FBE9E7; }
+.topbar { -fx-border-color: transparent transparent #FFCCBC transparent; }
+.friends-card { -fx-background-color: #FFCCBC; -fx-border-color: #FFAB91; }
+.friends-card:hover { -fx-border-color: #D84315; -fx-background-color: #FFAB91; }
+.friends-count { -fx-text-fill: #BF360C; }
+.activity-card { -fx-background-color: #FFCCBC; -fx-border-color: #FFAB91; }
+.right-sidebar { -fx-border-color: #FFCCBC; }
+.input-pill { -fx-border-color: #FFCCBC; -fx-background-color: #FFF3EE; }
+.input-pill:focused { -fx-border-color: #D84315; -fx-background-color: #FFFFFF; }
+.combo-pill { -fx-border-color: #FFCCBC; -fx-background-color: #FFF3EE; }
+.combo-pill:focused { -fx-border-color: #D84315; }
+.back-btn { -fx-background-color: #FFCCBC; -fx-text-fill: #D84315; -fx-border-color: #FFAB91; }
+.mini-pink, .mini-peach { -fx-border-color: #FFCCBC; }
+.mini-pink:hover, .mini-peach:hover { -fx-border-color: #D84315; }
+.profile-name { -fx-text-fill: #BF360C; }
+
+/* Panneaux formulaire — teintes énergie */
+.pastel-pink   { -fx-background-color: #FFF0EE; -fx-border-color: #FFAB91; }
+.pastel-peach  { -fx-background-color: #FFF3E0; -fx-border-color: #FFCC80; }
+.pastel-purple { -fx-background-color: #FBE9E7; -fx-border-color: #FF8A65; }
+.pastel-mint   { -fx-background-color: #FFF8E1; -fx-border-color: #FFAB91; }
+.pastel-cream  { -fx-background-color: #FFF0EE; -fx-border-color: #FFAB91; }
+.pastel-blue   { -fx-background-color: #FBE9E7; -fx-border-color: #D84315; }

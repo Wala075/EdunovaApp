@@ -1,0 +1,295 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.RowConstraints?>
+
+<HBox spacing="0"
+      style="-fx-background-color:#F4F6F8;"
+      stylesheets="@dashboard.css"
+      xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="Edunova.Controller.Event.DashboardController">
+
+    <!-- SIDEBAR — style Login project -->
+    <VBox fx:id="sidebarVBox" prefWidth="220" spacing="0"
+          style="-fx-background-color:#1a1a2e;">
+
+        <!-- Logo zone -->
+        <VBox fx:id="logoBox" alignment="CENTER" spacing="4" prefWidth="220" prefHeight="100"
+              style="-fx-background-color:#1a1a2e;-fx-padding:20 15 15 15;">
+            <Label style="-fx-font-size:33px;-fx-font-weight:bold;-fx-text-fill:#7c3aed;" text="EduNova"/>
+            <Label style="-fx-font-size:13px;-fx-text-fill:#a78bfa;-fx-wrap-text:true;-fx-text-alignment:center;" text="Gestion des Événements Scolaires"/>
+        </VBox>
+
+        <!-- Separateur -->
+        <Region style="-fx-background-color:#2d2d4e;-fx-pref-height:1;" maxWidth="1.7976931348623157E308"/>
+
+        <Region prefHeight="10"/>
+
+        <!-- ACCUEIL -->
+        <HBox alignment="CENTER_LEFT" spacing="10" prefWidth="220" prefHeight="44"
+              onMouseClicked="#openHome"
+              style="-fx-background-color:#7C3AED;-fx-cursor:hand;-fx-padding:0 14 0 14;
+                     -fx-border-color:#A78BFA;-fx-border-width:0 0 0 3;">
+            <Label style="-fx-font-size:18px;-fx-text-fill:white;" text="&#127968;"/>
+            <Label style="-fx-font-size:13px;-fx-text-fill:white;-fx-font-weight:700;" text="Accueil"/>
+        </HBox>
+
+        <!-- AJOUTER -->
+        <HBox alignment="CENTER_LEFT" spacing="10" prefWidth="220" prefHeight="44"
+              onMouseClicked="#openAjouterEvenement"
+              style="-fx-background-color:transparent;-fx-cursor:hand;-fx-padding:0 14 0 17;">
+            <Label style="-fx-font-size:18px;-fx-text-fill:#94a3b8;" text="&#10133;"/>
+            <Label style="-fx-font-size:13px;-fx-text-fill:#94a3b8;-fx-font-weight:500;" text="Ajouter un événement"/>
+        </HBox>
+
+        <!-- MODIFIER -->
+        <HBox alignment="CENTER_LEFT" spacing="10" prefWidth="220" prefHeight="44"
+              onMouseClicked="#openGestionModifier"
+              style="-fx-background-color:transparent;-fx-cursor:hand;-fx-padding:0 14 0 17;">
+            <Label style="-fx-font-size:18px;-fx-text-fill:#94a3b8;" text="&#9998;"/>
+            <Label style="-fx-font-size:13px;-fx-text-fill:#94a3b8;-fx-font-weight:500;" text="Modifier"/>
+        </HBox>
+
+        <!-- ÉVÉNEMENTS -->
+        <HBox alignment="CENTER_LEFT" spacing="10" prefWidth="220" prefHeight="44"
+              onMouseClicked="#openListeEvenements"
+              style="-fx-background-color:transparent;-fx-cursor:hand;-fx-padding:0 14 0 17;">
+            <Label style="-fx-font-size:18px;-fx-text-fill:#94a3b8;" text="&#128203;"/>
+            <Label style="-fx-font-size:13px;-fx-text-fill:#94a3b8;-fx-font-weight:500;" text="Liste des événements"/>
+        </HBox>
+
+        <!-- CALENDRIER -->
+        <HBox alignment="CENTER_LEFT" spacing="10" prefWidth="220" prefHeight="44"
+              onMouseClicked="#openCalendrier"
+              style="-fx-background-color:transparent;-fx-cursor:hand;-fx-padding:0 14 0 17;">
+            <Label style="-fx-font-size:18px;-fx-text-fill:#94a3b8;" text="&#128197;"/>
+            <Label style="-fx-font-size:13px;-fx-text-fill:#94a3b8;-fx-font-weight:500;" text="Calendrier"/>
+        </HBox>
+
+        <!-- ESPACE PARENT -->
+        <HBox alignment="CENTER_LEFT" spacing="10" prefWidth="220" prefHeight="44"
+              onMouseClicked="#openEspaceParent"
+              style="-fx-background-color:transparent;-fx-cursor:hand;-fx-padding:0 14 0 17;">
+            <Label style="-fx-font-size:18px;-fx-text-fill:#94a3b8;" text="&#128106;"/>
+            <Label style="-fx-font-size:13px;-fx-text-fill:#94a3b8;-fx-font-weight:500;" text="Espace Parent"/>
+        </HBox>
+
+        <Region VBox.vgrow="ALWAYS"/>
+
+        <!-- Separateur bas -->
+        <Region style="-fx-background-color:#2d2d4e;-fx-pref-height:1;" maxWidth="1.7976931348623157E308"/>
+
+        <!-- Bouton Retour Dashboard -->
+        <HBox alignment="CENTER_LEFT" spacing="10" prefWidth="220" prefHeight="44"
+              onMouseClicked="#retourDashboard"
+              style="-fx-background-color:#2d1b1b;-fx-cursor:hand;-fx-padding:0 14 0 14;">
+            <Label style="-fx-font-size:18px;-fx-text-fill:#f87171;" text="&#128282;"/>
+            <Label style="-fx-font-size:13px;-fx-text-fill:#f87171;-fx-font-weight:600;" text="Retour Dashboard"/>
+        </HBox>
+
+        <!-- Version -->
+        <HBox alignment="CENTER" style="-fx-padding:10 15;">
+            <Label style="-fx-font-size:13px;-fx-text-fill:#475569;" text="EduNova v1.0"/>
+        </HBox>
+    </VBox>
+
+    <!-- ZONE DROITE -->
+    <VBox HBox.hgrow="ALWAYS" spacing="0"
+          style="-fx-background-color:#F4F6F8;">
+
+        <!-- TOPBAR — Login style -->
+        <HBox alignment="CENTER_LEFT" prefHeight="60" spacing="0"
+              styleClass="topbar-login"
+              style="-fx-background-color:white;
+                     -fx-border-color:#E5E7EB;-fx-border-width:0 0 1 0;
+                     -fx-padding:0 20 0 20;">
+            <Label fx:id="lblHero"
+                   style="-fx-font-size:22px;-fx-font-weight:700;-fx-text-fill:#1F2937;"
+                   text="Tableau de bord"/>
+            <Region HBox.hgrow="ALWAYS"/>
+        </HBox>
+
+        <!-- CONTENU SCROLLABLE -->
+        <ScrollPane fitToWidth="true" hbarPolicy="NEVER" vbarPolicy="AS_NEEDED"
+                    style="-fx-background:#F4F6F8;-fx-background-color:#F4F6F8;"
+                    VBox.vgrow="ALWAYS">
+            <VBox spacing="12">
+                <padding><Insets top="16" left="20" right="20" bottom="20"/></padding>
+
+                <!-- Sous-titre -->
+                <Label fx:id="lblCategories"
+                       style="-fx-font-size:14px;-fx-text-fill:#9CA3AF;"
+                       text="Gestion des Événements Scolaires · EduNova"/>
+
+                <!-- ALERTE MÉTÉO -->
+                <VBox fx:id="vboxMeteoAlerte" visible="false" managed="false"
+                      style="-fx-background-color:#FFFBEB;-fx-background-radius:6px;
+                             -fx-border-color:#FCD34D;-fx-border-radius:6px;
+                             -fx-border-width:0 0 0 4;-fx-padding:8 12 8 12;">
+                    <Label style="-fx-font-size:14px;-fx-font-weight:700;-fx-text-fill:#92400E;"
+                           text="&#9888;  Alertes météo"/>
+                    <Label fx:id="lblMeteoAlerte" wrapText="true"
+                           style="-fx-font-size:14px;-fx-text-fill:#B45309;-fx-padding:2 0 0 0;"/>
+                </VBox>
+
+                <!-- 4 CARTES STATS -->
+                <HBox spacing="10">
+                    <!-- Total -->
+                    <VBox spacing="10" HBox.hgrow="ALWAYS"
+                          style="-fx-background-color:white;-fx-background-radius:14px;
+                                 -fx-border-color:#BFDBFE;-fx-border-radius:14px;-fx-border-width:1.5px;
+                                 -fx-padding:18 20 18 20;
+                                 -fx-effect:dropshadow(gaussian,rgba(37,99,235,0.10),16,0,0,5);">
+                        <HBox alignment="CENTER_LEFT" spacing="10">
+                            <VBox alignment="CENTER"
+                                  style="-fx-background-color:#2563EB;-fx-background-radius:10px;
+                                         -fx-min-width:38px;-fx-min-height:38px;
+                                         -fx-max-width:38px;-fx-max-height:38px;">
+                                <Label style="-fx-font-size:21px;" text="&#128203;"/>
+                            </VBox>
+                            <Label style="-fx-font-size:13px;-fx-font-weight:800;
+                                          -fx-text-fill:#6B7280;-fx-letter-spacing:1.2px;"
+                                   text="TOTAL"/>
+                        </HBox>
+                        <Label fx:id="lbActivityCount"
+                               style="-fx-font-size:38px;-fx-font-weight:900;-fx-text-fill:#1F2937;" text="—"/>
+                        <Label style="-fx-font-size:14px;-fx-text-fill:#2563EB;-fx-font-weight:500;"
+                               text="Tous les événements"/>
+                        <Region prefHeight="4" maxWidth="44"
+                                style="-fx-background-color:#2563EB;-fx-background-radius:99px;"/>
+                    </VBox>
+
+                    <!-- Planifiés -->
+                    <VBox spacing="10" HBox.hgrow="ALWAYS"
+                          style="-fx-background-color:white;-fx-background-radius:14px;
+                                 -fx-border-color:#DDD6FE;-fx-border-radius:14px;-fx-border-width:1.5px;
+                                 -fx-padding:18 20 18 20;
+                                 -fx-effect:dropshadow(gaussian,rgba(167,139,250,0.12),16,0,0,5);">
+                        <HBox alignment="CENTER_LEFT" spacing="10">
+                            <VBox alignment="CENTER"
+                                  style="-fx-background-color:#A78BFA;-fx-background-radius:10px;
+                                         -fx-min-width:38px;-fx-min-height:38px;
+                                         -fx-max-width:38px;-fx-max-height:38px;">
+                                <Label style="-fx-font-size:21px;" text="&#9989;"/>
+                            </VBox>
+                            <Label style="-fx-font-size:13px;-fx-font-weight:800;
+                                          -fx-text-fill:#6B7280;-fx-letter-spacing:1.2px;"
+                                   text="PLANIFIÉS"/>
+                        </HBox>
+                        <Label fx:id="lbActifs"
+                               style="-fx-font-size:38px;-fx-font-weight:900;-fx-text-fill:#1F2937;" text="—"/>
+                        <Label style="-fx-font-size:14px;-fx-text-fill:#A78BFA;-fx-font-weight:500;"
+                               text="Événements actifs"/>
+                        <Region prefHeight="4" maxWidth="44"
+                                style="-fx-background-color:#A78BFA;-fx-background-radius:99px;"/>
+                    </VBox>
+
+                    <!-- Annulés -->
+                    <VBox spacing="10" HBox.hgrow="ALWAYS"
+                          style="-fx-background-color:white;-fx-background-radius:14px;
+                                 -fx-border-color:#D1D5DB;-fx-border-radius:14px;-fx-border-width:1.5px;
+                                 -fx-padding:18 20 18 20;
+                                 -fx-effect:dropshadow(gaussian,rgba(107,114,128,0.10),16,0,0,5);">
+                        <HBox alignment="CENTER_LEFT" spacing="10">
+                            <VBox alignment="CENTER"
+                                  style="-fx-background-color:#4B5563;-fx-background-radius:10px;
+                                         -fx-min-width:38px;-fx-min-height:38px;
+                                         -fx-max-width:38px;-fx-max-height:38px;">
+                                <Label style="-fx-font-size:21px;" text="&#10060;"/>
+                            </VBox>
+                            <Label style="-fx-font-size:13px;-fx-font-weight:800;
+                                          -fx-text-fill:#6B7280;-fx-letter-spacing:1.2px;"
+                                   text="ANNULÉS"/>
+                        </HBox>
+                        <Label fx:id="lbAnnules"
+                               style="-fx-font-size:38px;-fx-font-weight:900;-fx-text-fill:#1F2937;" text="—"/>
+                        <Label style="-fx-font-size:14px;-fx-text-fill:#6B7280;-fx-font-weight:500;"
+                               text="Événements annulés"/>
+                        <Region prefHeight="4" maxWidth="44"
+                                style="-fx-background-color:#4B5563;-fx-background-radius:99px;"/>
+                    </VBox>
+
+                    <!-- Météo -->
+                    <VBox spacing="7" HBox.hgrow="ALWAYS"
+                          style="-fx-background-color:white;-fx-background-radius:14px;
+                                 -fx-border-color:#DDD6FE;-fx-border-radius:14px;-fx-border-width:1.5px;
+                                 -fx-padding:18 20 18 20;
+                                 -fx-effect:dropshadow(gaussian,rgba(124,58,237,0.10),16,0,0,5);">
+                        <HBox alignment="CENTER_LEFT" spacing="10">
+                            <VBox alignment="CENTER"
+                                  style="-fx-background-color:#7C3AED;-fx-background-radius:10px;
+                                         -fx-min-width:38px;-fx-min-height:38px;
+                                         -fx-max-width:38px;-fx-max-height:38px;">
+                                <Label style="-fx-font-size:21px;" text="&#127777;"/>
+                            </VBox>
+                            <Label style="-fx-font-size:13px;-fx-font-weight:800;
+                                          -fx-text-fill:#6B7280;-fx-letter-spacing:1.2px;"
+                                   text="MÉTÉO TUNIS"/>
+                        </HBox>
+                        <HBox alignment="CENTER_LEFT" spacing="6">
+                            <Label fx:id="lblMeteoEmoji2" style="-fx-font-size:26px;" text="&#9728;"/>
+                            <Label fx:id="lblMeteoTemp2"
+                                   style="-fx-font-size:33px;-fx-font-weight:900;-fx-text-fill:#1F2937;"
+                                   text="--°C"/>
+                        </HBox>
+                        <HBox alignment="CENTER_LEFT" spacing="10">
+                            <Label fx:id="lblMeteoHumidite"
+                                   style="-fx-font-size:14px;-fx-text-fill:#6B7280;" text="💧 --%"/>
+                            <Label fx:id="lblMeteoVent"
+                                   style="-fx-font-size:14px;-fx-text-fill:#6B7280;" text="💨 -- km/h"/>
+                        </HBox>
+                        <Label fx:id="lblMeteoVille2"
+                               style="-fx-font-size:14px;-fx-text-fill:#A78BFA;-fx-font-weight:500;" text="Tunis, Tunisie"/>
+                        <Region prefHeight="4" maxWidth="44"
+                                style="-fx-background-color:#7C3AED;-fx-background-radius:99px;"/>
+                    </VBox>
+                </HBox>
+
+                <!-- TITRE SECTION -->
+                <Label style="-fx-font-size:15px;-fx-font-weight:700;-fx-text-fill:#1F2937;"
+                       text="Catégories d'événements"/>
+
+                <!-- 4 CARTES CATÉGORIES -->
+                <GridPane fx:id="cardsGrid" visible="false" managed="false">
+                    <StackPane fx:id="c1Card"/>
+                    <StackPane fx:id="c2Card"/>
+                    <StackPane fx:id="c3Card"/>
+                    <StackPane fx:id="c4Card"/>
+                </GridPane>
+                <VBox fx:id="cardsVBox" spacing="8"/>
+
+            </VBox>
+        </ScrollPane>
+    </VBox>
+
+    <!-- Champs cachés compatibilité -->
+    <Label fx:id="lbTotalEvenements"  visible="false" managed="false"/>
+    <Label fx:id="lblActivite"        visible="false" managed="false"/>
+    <Label fx:id="lblRaccourcis"      visible="false" managed="false"/>
+    <Label fx:id="lblShortcutAjouter" visible="false" managed="false"/>
+    <Label fx:id="lblShortcutListe"   visible="false" managed="false"/>
+    <Label fx:id="lblCardReunion"    visible="false" managed="false"/>
+    <Label fx:id="lblCardSortie"     visible="false" managed="false"/>
+    <Label fx:id="lblCardExamen"     visible="false" managed="false"/>
+    <Label fx:id="lblCardConference" visible="false" managed="false"/>
+    <Label fx:id="c1Count"           visible="false" managed="false"/>
+    <Label fx:id="c2Count"           visible="false" managed="false"/>
+    <Label fx:id="c3Count"           visible="false" managed="false"/>
+    <Label fx:id="c4Count"           visible="false" managed="false"/>
+    <Region fx:id="bar1" visible="false" managed="false"/>
+    <Region fx:id="bar2" visible="false" managed="false"/>
+    <Region fx:id="bar3" visible="false" managed="false"/>
+    <Region fx:id="bar4" visible="false" managed="false"/>
+    <Region fx:id="bar5" visible="false" managed="false"/>
+    <Region fx:id="bar6" visible="false" managed="false"/>
+    <Region fx:id="bar7" visible="false" managed="false"/>
+
+</HBox>

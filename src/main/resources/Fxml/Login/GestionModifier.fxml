@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.collections.FXCollections?>
+<?import java.lang.String?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.layout.Region?>
+
+<VBox spacing="0"
+      style="-fx-background-color:#F4F6F8;"
+      stylesheets="@dashboard.css"
+      xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="Edunova.Controller.Event.GestionModifierController">
+
+    <!-- TOPBAR -->
+    <HBox alignment="CENTER_LEFT" spacing="12" prefHeight="52"
+          style="-fx-background-color:white;
+                 -fx-border-color:#E5E7EB;-fx-border-width:0 0 1 0;
+                 -fx-padding:0 20 0 20;">
+        <Button onAction="#retour" prefHeight="30" prefWidth="34"
+                style="-fx-background-color:#F3E8FF;-fx-text-fill:#7C3AED;
+                       -fx-background-radius:5px;-fx-font-size:19px;-fx-font-weight:700;
+                       -fx-cursor:hand;-fx-border-color:#DDD6FE;-fx-border-radius:5px;
+                       -fx-border-width:1px;-fx-padding:0;"
+                text="&#8592;"/>
+        <VBox spacing="1" HBox.hgrow="ALWAYS">
+            <Label style="-fx-font-size:18px;-fx-font-weight:700;-fx-text-fill:#1F2937;"
+                   text="Modifier un événement"/>
+            <Label style="-fx-font-size:13px;-fx-text-fill:#9CA3AF;"
+                   text="Sélectionnez un événement à modifier"/>
+        </VBox>
+    </HBox>
+
+    <!-- Barre de filtres : Type + Pays -->
+    <HBox spacing="10" alignment="CENTER_LEFT"
+          style="-fx-background-color:white;-fx-padding:10 20 10 20;
+                 -fx-border-color:#E5E7EB;-fx-border-width:0 0 1 0;">
+        <Label text="Filtrer :" style="-fx-font-size:14px;-fx-font-weight:700;-fx-text-fill:#6B7280;"/>
+        <ComboBox fx:id="cbType" prefWidth="150" prefHeight="32" promptText="Tous les types"
+                  styleClass="combo-pill">
+            <items>
+                <FXCollections fx:factory="observableArrayList">
+                    <String fx:value="Réunion"/>
+                    <String fx:value="Sortie"/>
+                    <String fx:value="Examen"/>
+                    <String fx:value="Conférence"/>
+                    <String fx:value="Autre"/>
+                </FXCollections>
+            </items>
+        </ComboBox>
+        <ComboBox fx:id="cbPays" prefWidth="180" prefHeight="32" promptText="Tous les pays"
+                  styleClass="combo-pill"/>
+    </HBox>
+
+    <!-- BODY -->
+    <VBox spacing="12" VBox.vgrow="ALWAYS">
+        <padding><Insets top="16" left="20" right="20" bottom="20"/></padding>
+
+        <!-- Compteur -->
+        <Label fx:id="lblCompteur"
+               style="-fx-font-size:14px;-fx-text-fill:#6B7280;"
+               text="Chargement..."/>
+
+        <!-- Liste des cartes -->
+        <ScrollPane fitToWidth="true" hbarPolicy="NEVER" vbarPolicy="AS_NEEDED"
+                    style="-fx-background-color:transparent;-fx-background:#F4F6F8;"
+                    VBox.vgrow="ALWAYS">
+            <VBox fx:id="vboxCartes" spacing="8">
+                <padding><Insets top="2" bottom="8"/></padding>
+            </VBox>
+        </ScrollPane>
+
+    </VBox>
+</VBox>

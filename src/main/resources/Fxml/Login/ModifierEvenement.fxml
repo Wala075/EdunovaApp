@@ -1,0 +1,180 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.CheckBox?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.RadioButton?>
+<?import javafx.scene.control.ToggleGroup?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox spacing="0" styleClass="app-root" stylesheets="@dashboard.css"
+      xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="Edunova.Controller.Event.ModifierEvenementController">
+
+    <!-- TOP BAR -->
+    <HBox alignment="CENTER_LEFT" spacing="10" prefHeight="52"
+          style="-fx-background-color:white;-fx-border-color:#E5E7EB;
+                 -fx-border-width:0 0 1 0;-fx-padding:0 20 0 20;">
+        <Button onAction="#annuler" styleClass="back-btn" text="&#8592;"/>
+        <Label styleClass="app-title" text="Modifier l'événement" HBox.hgrow="ALWAYS"
+               style="-fx-font-size:19px;-fx-font-weight:700;-fx-text-fill:#1F2937;"/>
+        <Button onAction="#annuler" styleClass="btn-secondary" prefHeight="32" text="Annuler"/>
+        <Button onAction="#enregistrer" styleClass="btn-primary" prefHeight="32" text="Enregistrer"/>
+    </HBox>
+
+    <!-- BODY -->
+    <ScrollPane fitToWidth="true" hbarPolicy="NEVER" vbarPolicy="AS_NEEDED"
+                style="-fx-background-color:#F4F6F8;-fx-background:#F4F6F8;"
+                VBox.vgrow="ALWAYS">
+        <VBox spacing="12">
+            <padding><Insets top="16" left="20" right="20" bottom="20"/></padding>
+
+            <!-- Ligne 1 : Type + Statut + Dates -->
+            <HBox spacing="12">
+
+                <!-- Type + Statut -->
+                <VBox spacing="6" prefWidth="200"
+                      style="-fx-background-color:white;-fx-background-radius:8px;
+                             -fx-border-color:#E5E7EB;-fx-border-radius:8px;-fx-border-width:1px;
+                             -fx-padding:12 14 12 14;">
+                    <Label text="ÉVÉNEMENT"
+                           style="-fx-font-size:13px;-fx-font-weight:700;-fx-text-fill:#5B21B6;-fx-letter-spacing:1px;"/>
+                    <VBox spacing="4">
+                        <Label text="Type *" style="-fx-font-size:12px;-fx-text-fill:#6B7280;"/>
+                        <ComboBox fx:id="cbType" maxWidth="1.7976931348623157E308" prefHeight="36"
+                                  styleClass="combo-pill"/>
+                    </VBox>
+                    <VBox spacing="4">
+                        <Label text="Statut" style="-fx-font-size:12px;-fx-text-fill:#6B7280;"/>
+                        <ComboBox fx:id="cbStatut" maxWidth="1.7976931348623157E308" prefHeight="36"
+                                  styleClass="combo-pill"/>
+                    </VBox>
+                </VBox>
+
+                <!-- Dates -->
+                <VBox spacing="6" HBox.hgrow="ALWAYS"
+                      style="-fx-background-color:white;-fx-background-radius:8px;
+                             -fx-border-color:#E5E7EB;-fx-border-radius:8px;-fx-border-width:1px;
+                             -fx-padding:12 14 12 14;">
+                    <Label text="DATES ET HORAIRES"
+                           style="-fx-font-size:13px;-fx-font-weight:700;-fx-text-fill:#5B21B6;-fx-letter-spacing:1px;"/>
+                    <HBox spacing="8">
+                        <VBox spacing="4" HBox.hgrow="ALWAYS">
+                            <Label text="Début *" style="-fx-font-size:12px;-fx-text-fill:#6B7280;"/>
+                            <DatePicker fx:id="dpDateDebut" maxWidth="1.7976931348623157E308" prefHeight="36"
+                                        styleClass="input-pill"/>
+                        </VBox>
+                        <VBox spacing="4" prefWidth="85">
+                            <Label text="Heure" style="-fx-font-size:12px;-fx-text-fill:#6B7280;"/>
+                            <TextField fx:id="tfHeureDebut" prefHeight="36" promptText="09:00"
+                                       styleClass="input-pill"/>
+                        </VBox>
+                    </HBox>
+                    <HBox spacing="8">
+                        <VBox spacing="4" HBox.hgrow="ALWAYS">
+                            <Label text="Fin" style="-fx-font-size:12px;-fx-text-fill:#6B7280;"/>
+                            <DatePicker fx:id="dpDateFin" maxWidth="1.7976931348623157E308" prefHeight="36"
+                                        styleClass="input-pill"/>
+                        </VBox>
+                        <VBox spacing="4" prefWidth="85">
+                            <Label text="Heure" style="-fx-font-size:12px;-fx-text-fill:#6B7280;"/>
+                            <TextField fx:id="tfHeureFin" prefHeight="36" promptText="11:00"
+                                       styleClass="input-pill"/>
+                        </VBox>
+                    </HBox>
+                </VBox>
+            </HBox>
+
+            <!-- Ligne 2 : Localisation -->
+            <VBox spacing="6"
+                  style="-fx-background-color:white;-fx-background-radius:8px;
+                         -fx-border-color:#E5E7EB;-fx-border-radius:8px;-fx-border-width:1px;
+                         -fx-padding:12 14 12 14;">
+                <Label text="LOCALISATION"
+                       style="-fx-font-size:13px;-fx-font-weight:700;-fx-text-fill:#5B21B6;-fx-letter-spacing:1px;"/>
+                <HBox spacing="12">
+                    <VBox spacing="4" HBox.hgrow="ALWAYS">
+                        <Label text="Pays" style="-fx-font-size:12px;-fx-text-fill:#6B7280;"/>
+                        <ComboBox fx:id="cbPays" maxWidth="1.7976931348623157E308" prefHeight="36"
+                                  promptText="Pays" styleClass="combo-pill"/>
+                    </VBox>
+                    <VBox spacing="4" HBox.hgrow="ALWAYS">
+                        <Label text="Région" style="-fx-font-size:12px;-fx-text-fill:#6B7280;"/>
+                        <ComboBox fx:id="cbRegion" maxWidth="1.7976931348623157E308" prefHeight="36"
+                                  promptText="Région" styleClass="combo-pill"/>
+                    </VBox>
+                    <VBox spacing="4" HBox.hgrow="ALWAYS">
+                        <Label text="Téléphone" style="-fx-font-size:12px;-fx-text-fill:#6B7280;"/>
+                        <HBox spacing="6" alignment="CENTER_LEFT">
+                            <ComboBox fx:id="cbIndicatif" prefWidth="100" prefHeight="36"
+                                      promptText="+216" styleClass="combo-pill"/>
+                            <TextField fx:id="tfTelephone" prefHeight="36" promptText="98 123 456"
+                                       styleClass="input-pill" HBox.hgrow="ALWAYS"/>
+                        </HBox>
+                    </VBox>
+                </HBox>
+            </VBox>
+
+            <!-- Ligne 3 : Options paiement -->
+            <VBox spacing="8"
+                  style="-fx-background-color:white;-fx-background-radius:8px;
+                         -fx-border-color:#E5E7EB;-fx-border-radius:8px;-fx-border-width:1px;
+                         -fx-padding:12 14 12 14;">
+                <Label text="OPTIONS"
+                       style="-fx-font-size:13px;-fx-font-weight:700;-fx-text-fill:#5B21B6;-fx-letter-spacing:1px;"/>
+                <HBox spacing="20" alignment="CENTER_LEFT">
+                    <RadioButton fx:id="rbGratuit" text="Événement gratuit"
+                                 style="-fx-font-size:16px;-fx-text-fill:#7C3AED;-fx-font-weight:bold;"
+                                 selected="true">
+                        <toggleGroup><ToggleGroup fx:id="tgPaiement"/></toggleGroup>
+                    </RadioButton>
+                    <RadioButton fx:id="rbPayant" text="Événement payant"
+                                 style="-fx-font-size:16px;-fx-text-fill:#5B21B6;-fx-font-weight:bold;"
+                                 toggleGroup="$tgPaiement"/>
+                    <HBox fx:id="hboxPrix" spacing="8" alignment="CENTER_LEFT"
+                          visible="false" managed="false">
+                        <Label text="Prix (TND)"
+                               style="-fx-font-size:12px;-fx-text-fill:#6B7280;"/>
+                        <TextField fx:id="tfPrix" prefHeight="36" prefWidth="110" promptText="0.00"
+                                   styleClass="input-pill"/>
+                    </HBox>
+                </HBox>
+
+                <!-- Capacité -->
+                <HBox spacing="10" alignment="CENTER_LEFT"
+                      style="-fx-background-color:#F3E8FF;-fx-background-radius:6px;
+                             -fx-padding:8 12 8 12;-fx-border-color:#DDD6FE;
+                             -fx-border-radius:6px;-fx-border-width:1px;">
+                    <Label text="👥" style="-fx-font-size:18px;"/>
+                    <Label text="CAPACITÉ"
+                           style="-fx-font-size:13px;-fx-font-weight:700;-fx-text-fill:#5B21B6;-fx-letter-spacing:1px;"/>
+                    <TextField fx:id="tfCapacite" prefHeight="36" prefWidth="110"
+                               promptText="Ex : 30" styleClass="input-pill"/>
+                    <Label text="places  (0 = illimité)"
+                           style="-fx-font-size:12px;-fx-text-fill:#6B7280;"/>
+                </HBox>
+            </VBox>
+
+            <!-- Ligne 4 : Description -->
+            <VBox spacing="6"
+                  style="-fx-background-color:white;-fx-background-radius:8px;
+                         -fx-border-color:#E5E7EB;-fx-border-radius:8px;-fx-border-width:1px;
+                         -fx-padding:12 14 12 14;">
+                <Label text="DESCRIPTION"
+                       style="-fx-font-size:13px;-fx-font-weight:700;-fx-text-fill:#5B21B6;-fx-letter-spacing:1px;"/>
+                <TextArea fx:id="taDescription" prefRowCount="4"
+                          promptText="Description de l'événement..."
+                          styleClass="input-pill"/>
+            </VBox>
+
+        </VBox>
+    </ScrollPane>
+
+</VBox>

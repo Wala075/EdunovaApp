@@ -1,0 +1,179 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.CheckBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox spacing="0" styleClass="app-root" stylesheets="@dashboard.css"
+      xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="Edunova.Controller.Event.EspaceParentController">
+
+    <!-- TOP BAR -->
+    <HBox alignment="CENTER_LEFT" spacing="12" styleClass="topbar">
+        <padding><Insets top="14" left="24" right="24" bottom="14"/></padding>
+        <Button onAction="#retour" styleClass="back-btn" text="&#8592;"/>
+        <VBox spacing="2" HBox.hgrow="ALWAYS">
+            <Label styleClass="app-title" text="&#128179; Espace Parent — Paiement des &#233;v&#233;nements"/>
+            <Label styleClass="app-subtitle" text="S&#233;lectionnez les &#233;v&#233;nements &#224; payer pour vos enfants"/>
+        </VBox>
+    </HBox>
+
+    <!-- BODY -->
+    <HBox spacing="0" VBox.vgrow="ALWAYS">
+
+        <!-- ═══ GAUCHE : liste des événements payants ═══ -->
+        <VBox spacing="12" HBox.hgrow="ALWAYS">
+            <padding><Insets top="16" left="20" right="10" bottom="16"/></padding>
+
+            <!-- Infos parent -->
+            <VBox spacing="10"
+                  style="-fx-background-color:white;-fx-background-radius:12px;
+                         -fx-border-color:#DDD6FE;-fx-border-radius:12px;-fx-border-width:1.5px;
+                         -fx-padding:14 16 14 16;">
+                <Label text="VOS INFORMATIONS"
+                       style="-fx-font-size:13px;-fx-font-weight:800;-fx-text-fill:#5B21B6;-fx-letter-spacing:1px;"/>
+                <HBox spacing="12">
+                    <VBox spacing="4" HBox.hgrow="ALWAYS">
+                        <Label text="Nom de l'élève *"
+                               style="-fx-font-size:14px;-fx-text-fill:#8B5CF6;-fx-font-weight:700;"/>
+                        <TextField fx:id="tfNomParent" prefHeight="36" styleClass="input-pill"
+                                   promptText="Ex : Ahmed Ben Ali"/>
+                    </VBox>
+                    <VBox spacing="4" HBox.hgrow="ALWAYS">
+                        <Label text="Email (pour le re&#231;u) *"
+                               style="-fx-font-size:14px;-fx-text-fill:#8B5CF6;-fx-font-weight:700;"/>
+                        <TextField fx:id="tfEmail" prefHeight="36" styleClass="input-pill"
+                                   promptText="Ex : parent@email.com"/>
+                    </VBox>
+                </HBox>
+            </VBox>
+
+            <!-- Titre liste -->
+            <HBox alignment="CENTER_LEFT" spacing="8">
+                <Label text="&#201;V&#201;NEMENTS PAYANTS DISPONIBLES"
+                       style="-fx-font-size:14px;-fx-font-weight:800;-fx-text-fill:#5B21B6;-fx-letter-spacing:1px;"/>
+                <Label fx:id="lblNbEvenements"
+                       style="-fx-font-size:14px;-fx-text-fill:#A78BFA;"/>
+            </HBox>
+
+            <!-- Liste des événements -->
+            <ScrollPane fitToWidth="true" hbarPolicy="NEVER" vbarPolicy="AS_NEEDED"
+                        style="-fx-background-color:transparent;-fx-background:#FAF5FF;"
+                        VBox.vgrow="ALWAYS">
+                <VBox fx:id="vboxEvenements" spacing="10">
+                    <padding><Insets top="2" bottom="4"/></padding>
+                    <Label fx:id="lblAucunEvenement"
+                           text="Aucun &#233;v&#233;nement payant disponible."
+                           style="-fx-text-fill:#A78BFA;-fx-font-size:16px;-fx-padding:20 0 0 0;"/>
+                </VBox>
+            </ScrollPane>
+        </VBox>
+
+        <!-- ═══ DROITE : récapitulatif et paiement ═══ -->
+        <VBox spacing="0" prefWidth="340" minWidth="340"
+              style="-fx-background-color:#F3E8FF;-fx-border-color:#DDD6FE;-fx-border-width:0 0 0 2px;">
+
+            <!-- En-tête -->
+            <HBox alignment="CENTER_LEFT" spacing="10"
+                  style="-fx-background-color:linear-gradient(to right,#5B21B6,#7C3AED);
+                         -fx-padding:14 16 14 16;">
+                <Label text="&#128179; R&#233;capitulatif"
+                       style="-fx-font-size:17px;-fx-font-weight:800;-fx-text-fill:white;"
+                       HBox.hgrow="ALWAYS"/>
+                <Label fx:id="lblNbSelectionnes"
+                       style="-fx-font-size:15px;-fx-text-fill:rgba(255,255,255,0.8);"
+                       text="0 s&#233;lectionn&#233;(s)"/>
+            </HBox>
+
+            <ScrollPane fitToWidth="true" hbarPolicy="NEVER" vbarPolicy="AS_NEEDED"
+                        style="-fx-background-color:#F3E8FF;-fx-background:#F3E8FF;"
+                        VBox.vgrow="ALWAYS">
+                <VBox spacing="12">
+                    <padding><Insets top="14" left="14" right="14" bottom="14"/></padding>
+
+                    <!-- Sélection enfants -->
+                    <VBox spacing="8"
+                          style="-fx-background-color:white;-fx-background-radius:10px;
+                                 -fx-border-color:#DDD6FE;-fx-border-radius:10px;-fx-border-width:1.5px;
+                                 -fx-padding:12 14 12 14;">
+                        <Label text="ENFANTS &#192; INSCRIRE"
+                               style="-fx-font-size:13px;-fx-font-weight:800;-fx-text-fill:#5B21B6;-fx-letter-spacing:1px;"/>
+                        <Label text="Ajoutez le nom de chaque enfant &#224; inscrire :"
+                               style="-fx-font-size:14px;-fx-text-fill:#8B5CF6;" wrapText="true"/>
+                        <VBox fx:id="vboxEnfants" spacing="6"/>
+                        <Button onAction="#ajouterEnfant" prefHeight="32"
+                                style="-fx-background-color:#F3E8FF;-fx-text-fill:#7C3AED;
+                                       -fx-font-size:14px;-fx-font-weight:700;-fx-cursor:hand;
+                                       -fx-background-radius:8px;-fx-border-color:#DDD6FE;
+                                       -fx-border-radius:8px;-fx-border-width:1px;"
+                                text="+ Ajouter un enfant"/>
+                    </VBox>
+
+                    <!-- Récap événements sélectionnés -->
+                    <VBox spacing="6"
+                          style="-fx-background-color:white;-fx-background-radius:10px;
+                                 -fx-border-color:#DDD6FE;-fx-border-radius:10px;-fx-border-width:1.5px;
+                                 -fx-padding:12 14 12 14;">
+                        <Label text="&#201;V&#201;NEMENTS S&#201;LECTIONN&#201;S"
+                               style="-fx-font-size:13px;-fx-font-weight:800;-fx-text-fill:#5B21B6;-fx-letter-spacing:1px;"/>
+                        <VBox fx:id="vboxRecap" spacing="4">
+                            <Label text="Aucun &#233;v&#233;nement s&#233;lectionn&#233;"
+                                   style="-fx-font-size:14px;-fx-text-fill:#C4B5FD;-fx-font-style:italic;"/>
+                        </VBox>
+                    </VBox>
+
+                    <!-- Total -->
+                    <VBox spacing="6"
+                          style="-fx-background-color:linear-gradient(to bottom right,#5B21B6,#7C3AED);
+                                 -fx-background-radius:10px;-fx-padding:14 16 14 16;">
+                        <HBox alignment="CENTER_LEFT">
+                            <Label text="TOTAL &#192; PAYER"
+                                   style="-fx-font-size:13px;-fx-font-weight:800;-fx-text-fill:rgba(255,255,255,0.7);
+                                          -fx-letter-spacing:1px;" HBox.hgrow="ALWAYS"/>
+                        </HBox>
+                        <Label fx:id="lblTotal"
+                               style="-fx-font-size:33px;-fx-font-weight:900;-fx-text-fill:white;"
+                               text="0.00 TND"/>
+                        <Label fx:id="lblDetailTotal"
+                               style="-fx-font-size:14px;-fx-text-fill:rgba(255,255,255,0.7);"
+                               text="0 &#233;v&#233;nement(s) x 0 enfant(s)" wrapText="true"/>
+                    </VBox>
+
+                    <!-- Carte de test -->
+                    <VBox spacing="6"
+                          style="-fx-background-color:white;-fx-background-radius:10px;
+                                 -fx-border-color:#DDD6FE;-fx-border-radius:10px;-fx-border-width:1.5px;
+                                 -fx-padding:12 14 12 14;">
+                        <Label text="CARTE BANCAIRE (TEST)"
+                               style="-fx-font-size:13px;-fx-font-weight:800;-fx-text-fill:#5B21B6;-fx-letter-spacing:1px;"/>
+                        <TextField fx:id="tfNumCarte" prefHeight="36" styleClass="input-pill"
+                                   promptText="4242 4242 4242 4242"/>
+                        <Label text="Test : 4242 4242 4242 4242 (accept&#233;e)"
+                               style="-fx-font-size:13px;-fx-text-fill:#A78BFA;"/>
+                    </VBox>
+
+                </VBox>
+            </ScrollPane>
+
+            <!-- Bouton payer -->
+            <VBox spacing="8"
+                  style="-fx-background-color:white;-fx-border-color:#DDD6FE;
+                         -fx-border-width:1 0 0 0;-fx-padding:14 16 14 16;">
+                <Button fx:id="btnPayer" onAction="#confirmerPaiement"
+                        maxWidth="1.7976931348623157E308" prefHeight="44"
+                        style="-fx-background-color:linear-gradient(to bottom,#8B5CF6,#6B46C1);
+                               -fx-text-fill:white;-fx-font-size:17px;-fx-font-weight:800;
+                               -fx-background-radius:10px;-fx-cursor:hand;"
+                        text="&#128179; Confirmer le paiement"/>
+                <Label fx:id="lblStatut"
+                       style="-fx-font-size:14px;-fx-text-fill:#8B5CF6;-fx-alignment:center;"
+                       text="" maxWidth="1.7976931348623157E308"/>
+            </VBox>
+        </VBox>
+    </HBox>
+</VBox>

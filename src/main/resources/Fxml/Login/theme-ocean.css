@@ -1,0 +1,45 @@
+/* ============================================================
+   EduNova — Thème Océan (bleu profond)
+   ============================================================ */
+.root-pane, .app-root { -fx-background-color: #E8F4FD; }
+.left-sidebar { -fx-background-color: #01579B; -fx-border-color: #0277BD; }
+.side-icon:hover { -fx-background-color: #0277BD; }
+.side-icon-active { -fx-background-color: #FFFFFF; }
+.side-icon-text { -fx-text-fill: #81D4FA; }
+.side-icon-text-active { -fx-text-fill: #01579B; }
+.center-scroll, .center-scroll > .viewport, .center-content { -fx-background-color: #E8F4FD; -fx-background: #E8F4FD; }
+.hero-title { -fx-text-fill: #01579B; }
+.app-title { -fx-text-fill: #01579B; }
+.section-title { -fx-text-fill: #01579B; }
+.card-pink, .card-peach, .card-purple, .card-mint { -fx-border-color: #B3E5FC; }
+.card-pink:hover, .card-peach:hover, .card-purple:hover, .card-mint:hover { -fx-border-color: #0277BD; }
+.stat-total { -fx-border-color: #B3E5FC; }
+.stat-blue { -fx-background-color: #E1F5FE; -fx-border-color: #81D4FA; }
+.btn-primary { -fx-background-color: linear-gradient(to bottom, #0288D1, #01579B); }
+.btn-primary:hover { -fx-background-color: linear-gradient(to bottom, #039BE5, #0288D1); }
+.app-table .column-header-background { -fx-background-color: #E1F5FE; }
+.app-table .column-header .label { -fx-text-fill: #0277BD; }
+.app-table .table-row-cell:selected { -fx-background-color: #B3E5FC; }
+.app-table .table-row-cell:hover { -fx-background-color: #E1F5FE; }
+.topbar { -fx-border-color: transparent transparent #B3E5FC transparent; }
+.friends-card { -fx-background-color: #E1F5FE; -fx-border-color: #B3E5FC; }
+.friends-card:hover { -fx-border-color: #0277BD; -fx-background-color: #B3E5FC; }
+.friends-count { -fx-text-fill: #01579B; }
+.activity-card { -fx-background-color: #E1F5FE; -fx-border-color: #B3E5FC; }
+.right-sidebar { -fx-border-color: #B3E5FC; }
+.input-pill { -fx-border-color: #B3E5FC; -fx-background-color: #F0F8FF; }
+.input-pill:focused { -fx-border-color: #0277BD; -fx-background-color: #FFFFFF; }
+.combo-pill { -fx-border-color: #B3E5FC; -fx-background-color: #F0F8FF; }
+.combo-pill:focused { -fx-border-color: #0277BD; }
+.back-btn { -fx-background-color: #E1F5FE; -fx-text-fill: #0277BD; -fx-border-color: #B3E5FC; }
+.mini-pink, .mini-peach { -fx-border-color: #B3E5FC; }
+.mini-pink:hover, .mini-peach:hover { -fx-border-color: #0277BD; }
+.profile-name { -fx-text-fill: #01579B; }
+
+/* Panneaux formulaire — teintes océan */
+.pastel-pink   { -fx-background-color: #E1F5FE; -fx-border-color: #81D4FA; }
+.pastel-peach  { -fx-background-color: #E8F4FD; -fx-border-color: #4FC3F7; }
+.pastel-purple { -fx-background-color: #E0F7FA; -fx-border-color: #80DEEA; }
+.pastel-mint   { -fx-background-color: #E1F5FE; -fx-border-color: #29B6F6; }
+.pastel-cream  { -fx-background-color: #F0F8FF; -fx-border-color: #B3E5FC; }
+.pastel-blue   { -fx-background-color: #E8F4FD; -fx-border-color: #0288D1; }

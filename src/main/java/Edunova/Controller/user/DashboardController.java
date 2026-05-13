@@ -242,13 +242,13 @@ public class DashboardController {
                 voirEspaceEtudiant = false;
                 break;
             case "Etudiant":
-                // étudiant : uniquement Cours, Notes, Emploi du temps, Classes
+                // étudiant : Cours, Notes, Emploi du temps, Classes, Forum, Événements
                 voirDashboard = false;
                 voirUsers = false;
                 voirEspaceEtudiant = false;
                 voirEspaceEnseignant = false;
-                voirCalendrier = false;
-                voirForum = false;
+                // voirCalendrier = true → l'étudiant accède aux événements
+                // voirForum = true → l'étudiant accède au forum
                 break;
             case "Parent":
                 voirUsers = false;
@@ -280,7 +280,8 @@ public class DashboardController {
         if ("Etudiant".equals(role)) {
             javafx.application.Platform.runLater(() -> handleMenuCours());
         } else if ("Parent".equals(role)) {
-            javafx.application.Platform.runLater(() -> afficherPage("calendrier"));
+            // Le parent démarre directement sur le module Événements
+            javafx.application.Platform.runLater(() -> handleMenuCalendrier());
         }
     }
 
@@ -383,7 +384,7 @@ public class DashboardController {
         for (Button b : new Button[]{
                 btnMenuUsers, btnMenuEtudiants,
                 btnMenuEnseignants, btnMenuClasses, btnMenuEvenement, btnMenuForum}) {
-            b.setStyle(styleNormal);
+            if (b != null) b.setStyle(styleNormal);
         }
         btnMenuDashboard.setStyle(
                 pageUsers.isVisible() ? styleNormal : styleActif);
@@ -610,10 +611,10 @@ public class DashboardController {
         // PAGE FORUM
         if (pageForum != null) pageForum.setStyle(
                 "-fx-background-color: " + bgMain + "; -fx-padding: 25;");
-        lblForumGrand.setStyle(
+        if (lblForumGrand != null) lblForumGrand.setStyle(
                 "-fx-font-size: 22; -fx-font-weight: bold;" +
                         "-fx-text-fill: " + textMain + ";");
-        lblForumSous.setStyle(
+        if (lblForumSous != null) lblForumSous.setStyle(
                 "-fx-font-size: 12; -fx-text-fill: " + textSub + ";");
       } catch (NullPointerException e) {
           System.err.println("appliquerTheme: champ FXML manquant — " + e.getMessage());
@@ -1498,9 +1499,48 @@ public class DashboardController {
             showInfo("Erreur lors de l'ouverture des Classes : " + e.getMessage());
         }
     }
-    @FXML private void handleMenuEvenement()   { afficherPage("calendrier"); }
-    @FXML private void handleMenuCalendrier()  { afficherPage("calendrier"); }
-    @FXML private void handleMenuForum()       { afficherPage("forum"); }
+    @FXML private void handleMenuEvenement()   { ouvrirModuleEvenement(); }
+    @FXML private void handleMenuCalendrier()  { ouvrirModuleEvenement(); }
+
+    private void ouvrirModuleEvenement() {
+        try {
+            javafx.scene.Parent currentRoot = rootPane.getScene().getRoot();
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/Fxml/Login/Dashboard_Event.fxml"));
+            javafx.scene.Parent eventRoot = loader.load();
+            Edunova.Controller.Event.DashboardController eventController = loader.getController();
+            eventController.setPreviousRoot(currentRoot);
+            rootPane.getScene().setRoot(eventRoot);
+        } catch (Exception e) {
+            e.printStackTrace();
+            showInfo("Erreur lors de l'ouverture des Événements : " + e.getMessage());
+        }
+    }
+    @FXML private void handleMenuForum() {
+        String role = SessionManager.getInstance().getRole();
+        try {
+            // Sauvegarder la root actuelle pour le retour
+            javafx.scene.Parent currentRoot = rootPane.getScene().getRoot();
+
+            if ("Administrateur".equals(role)) {
+                // Admin → ForumAdmin.fxml (modération)
+                FXMLLoader loader = new FXMLLoader(getClass().getResource("/Fxml/Login/ForumAdmin.fxml"));
+                javafx.scene.Parent forumRoot = loader.load();
+                Edunova.Controller.Forum.ForumAdminController forumController = loader.getController();
+                forumController.setPreviousRoot(currentRoot);
+                rootPane.getScene().setRoot(forumRoot);
+            } else {
+                // Enseignant, Etudiant, Parent → ForumMembre.fxml
+                FXMLLoader loader = new FXMLLoader(getClass().getResource("/Fxml/Login/ForumMembre.fxml"));
+                javafx.scene.Parent forumRoot = loader.load();
+                Edunova.Controller.Forum.ForumMembreController forumController = loader.getController();
+                forumController.setPreviousRoot(currentRoot);
+                rootPane.getScene().setRoot(forumRoot);
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
+            showInfo("Erreur lors de l'ouverture du Forum : " + e.getMessage());
+        }
+    }
     @FXML private void handleMenuNotes() {
         try {
             // Sauvegarder la root actuelle pour le retour
@@ -1613,7 +1653,7 @@ public class DashboardController {
             }
             case "calendrier" -> {
                 if (pageCalendrier != null) { pageCalendrier.setVisible(true); pageCalendrier.setManaged(true); }
-                if (lblPageTitre != null) lblPageTitre.setText("Calendrier");
+                if (lblPageTitre != null) lblPageTitre.setText("Événements");
                 if (btnMenuCalendrier != null) btnMenuCalendrier.setStyle(styleActif);
             }
             case "forum" -> {

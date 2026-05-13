@@ -1,0 +1,45 @@
+/* ============================================================
+   EduNova — Thème Nature (vert forêt)
+   ============================================================ */
+.root-pane, .app-root { -fx-background-color: #E8F5E9; }
+.left-sidebar { -fx-background-color: #1B5E20; -fx-border-color: #2E7D32; }
+.side-icon:hover { -fx-background-color: #2E7D32; }
+.side-icon-active { -fx-background-color: #FFFFFF; }
+.side-icon-text { -fx-text-fill: #A5D6A7; }
+.side-icon-text-active { -fx-text-fill: #1B5E20; }
+.center-scroll, .center-scroll > .viewport, .center-content { -fx-background-color: #E8F5E9; -fx-background: #E8F5E9; }
+.hero-title { -fx-text-fill: #1B5E20; }
+.app-title { -fx-text-fill: #1B5E20; }
+.section-title { -fx-text-fill: #1B5E20; }
+.card-pink, .card-peach, .card-purple, .card-mint { -fx-border-color: #C8E6C9; }
+.card-pink:hover, .card-peach:hover, .card-purple:hover, .card-mint:hover { -fx-border-color: #2E7D32; }
+.stat-total { -fx-border-color: #C8E6C9; }
+.stat-green { -fx-background-color: #DCEDC8; -fx-border-color: #AED581; }
+.btn-primary { -fx-background-color: linear-gradient(to bottom, #388E3C, #1B5E20); }
+.btn-primary:hover { -fx-background-color: linear-gradient(to bottom, #43A047, #388E3C); }
+.app-table .column-header-background { -fx-background-color: #DCEDC8; }
+.app-table .column-header .label { -fx-text-fill: #2E7D32; }
+.app-table .table-row-cell:selected { -fx-background-color: #C8E6C9; }
+.app-table .table-row-cell:hover { -fx-background-color: #DCEDC8; }
+.topbar { -fx-border-color: transparent transparent #C8E6C9 transparent; }
+.friends-card { -fx-background-color: #DCEDC8; -fx-border-color: #C8E6C9; }
+.friends-card:hover { -fx-border-color: #2E7D32; -fx-background-color: #C8E6C9; }
+.friends-count { -fx-text-fill: #1B5E20; }
+.activity-card { -fx-background-color: #DCEDC8; -fx-border-color: #C8E6C9; }
+.right-sidebar { -fx-border-color: #C8E6C9; }
+.input-pill { -fx-border-color: #C8E6C9; -fx-background-color: #F1F8F1; }
+.input-pill:focused { -fx-border-color: #2E7D32; -fx-background-color: #FFFFFF; }
+.combo-pill { -fx-border-color: #C8E6C9; -fx-background-color: #F1F8F1; }
+.combo-pill:focused { -fx-border-color: #2E7D32; }
+.back-btn { -fx-background-color: #DCEDC8; -fx-text-fill: #2E7D32; -fx-border-color: #C8E6C9; }
+.mini-pink, .mini-peach { -fx-border-color: #C8E6C9; }
+.mini-pink:hover, .mini-peach:hover { -fx-border-color: #2E7D32; }
+.profile-name { -fx-text-fill: #1B5E20; }
+
+/* Panneaux formulaire — teintes nature */
+.pastel-pink   { -fx-background-color: #F9FBE7; -fx-border-color: #DCE775; }
+.pastel-peach  { -fx-background-color: #F1F8E9; -fx-border-color: #AED581; }
+.pastel-purple { -fx-background-color: #E8F5E9; -fx-border-color: #81C784; }
+.pastel-mint   { -fx-background-color: #E0F2F1; -fx-border-color: #80CBC4; }
+.pastel-cream  { -fx-background-color: #F1F8E9; -fx-border-color: #AED581; }
+.pastel-blue   { -fx-background-color: #E8F5E9; -fx-border-color: #2E7D32; }

@@ -5,7 +5,7 @@ import java.sql.DriverManager;
 import java.sql.SQLException;
 
 public class MyConnection {
-    private static final String URL   = "jdbc:mysql://localhost:3306/edunova";
+    private static final String URL   = "jdbc:mysql://localhost:3306/edunova?useUnicode=true&characterEncoding=UTF-8&serverTimezone=UTC&zeroDateTimeBehavior=CONVERT_TO_NULL";
     private static final String LOGIN = "root";
     private static final String PWD   = "";
 

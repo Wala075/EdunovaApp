@@ -1,0 +1,51 @@
+# ============================================================
+# EduNova — Configuration application (EXEMPLE)
+# Copier ce fichier en config.properties et remplir les vraies valeurs
+# ============================================================
+
+attendance.server.port=8080
+attendance.token.duration=10
+justificatif.storage.dir=./justificatifs
+
+# Zoom — https://marketplace.zoom.us/
+zoom.account.id=VOTRE_ZOOM_ACCOUNT_ID
+zoom.client.id=VOTRE_ZOOM_CLIENT_ID
+zoom.client.secret=VOTRE_ZOOM_CLIENT_SECRET
+
+# Twilio — https://www.twilio.com/try-twilio
+twilio.account.sid=VOTRE_TWILIO_ACCOUNT_SID
+twilio.auth.token=VOTRE_TWILIO_AUTH_TOKEN
+twilio.from.number=+1XXXXXXXXXX
+twilio.dry.run=true
+
+# Anthropic Claude — https://console.anthropic.com/
+anthropic.api.key=VOTRE_ANTHROPIC_API_KEY
+anthropic.model=claude-haiku-4-5-20251001
+anthropic.max.tokens=2048
+
+# SMTP Gmail
+smtp.host=smtp.gmail.com
+smtp.port=587
+smtp.user=votre.email@gmail.com
+smtp.password=votre_app_password
+smtp.from=EduNova <votre.email@gmail.com>
+
+# Mailtrap — https://mailtrap.io/
+mailtrap.smtp.host=sandbox.smtp.mailtrap.io
+mailtrap.smtp.port=2525
+mailtrap.smtp.user=VOTRE_MAILTRAP_USER
+mailtrap.smtp.password=VOTRE_MAILTRAP_PASSWORD
+mailtrap.api.token=VOTRE_MAILTRAP_API_TOKEN
+mailtrap.inbox.id=VOTRE_MAILTRAP_INBOX_ID
+
+# CallMeBot WhatsApp
+callmebot.apikey=VOTRE_CALLMEBOT_APIKEY
+callmebot.phone=VOTRE_NUMERO_WHATSAPP
+
+# Stripe — https://dashboard.stripe.com/
+stripe.secret.key=sk_test_VOTRE_STRIPE_SECRET_KEY
+stripe.publishable.key=pk_test_VOTRE_STRIPE_PUBLISHABLE_KEY
+
+# Ngrok — https://dashboard.ngrok.com/
+ngrok.authtoken=VOTRE_NGROK_AUTHTOKEN
+ngrok.public.url=https://VOTRE_SOUS_DOMAINE.ngrok-free.app

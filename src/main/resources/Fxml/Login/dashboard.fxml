@@ -107,7 +107,7 @@
                         maxWidth="Infinity"
                         onAction="#handleMenuCalendrier"
                         styleClass="pro-menu"
-                        text="📅     Calendrier"/>
+                        text="📅     Événements"/>
 
                 <Button fx:id="btnMenuForum"
                         maxWidth="Infinity"

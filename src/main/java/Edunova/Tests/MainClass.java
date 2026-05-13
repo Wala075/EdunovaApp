@@ -12,7 +12,6 @@ public class MainClass {
         NoteService ns = new NoteService();
 
         // 1. Création d'un objet Note pour le test
-        // Attention : student_id 1 et matiere_id 1 doivent exister dans ta base !
         Date dateActuelle = new Date(System.currentTimeMillis());
         Note nouvelleNote = new Note(16.5, 2, "Controle", 1, dateActuelle, 1, 1, "2025-2026");
 
