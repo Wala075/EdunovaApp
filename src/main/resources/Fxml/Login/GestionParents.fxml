@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ListView?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane prefHeight="700.0" prefWidth="1080.0"
+            styleClass="pro-page-root" stylesheets="@dashboard.css"
+            xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="Edunova.Controller.Note.GestionParents">
+
+    <!-- Header -->
+    <top>
+        <HBox alignment="CENTER_LEFT" spacing="14.0" styleClass="pro-page-header">
+            <Button onAction="#retour" styleClass="pro-back-btn" text="◀"/>
+            <VBox spacing="2.0" HBox.hgrow="ALWAYS">
+                <Label styleClass="pro-page-title-big" text="Coordonnées des parents"/>
+                <Label styleClass="pro-page-sub-big"
+                       text="Email et téléphone utilisés pour les notifications automatiques"/>
+            </VBox>
+            <Label fx:id="lbCompteur" styleClass="pro-pill" text="0 élève(s)"/>
+        </HBox>
+    </top>
+
+    <!-- Content -->
+    <center>
+        <VBox spacing="18" style="-fx-padding: 24 32 0 32; -fx-background-color: #0f0f1e;">
+
+            <!-- Info card -->
+            <VBox spacing="6" styleClass="pro-card-block">
+                <Label styleClass="pro-block-title" text="✏  Édition rapide"/>
+                <Label styleClass="pro-hint"
+                       text="Tape directement dans les champs email/téléphone, puis Enregistrer ↓"/>
+            </VBox>
+
+            <!-- Liste de cartes éditables -->
+            <ListView fx:id="lvEleves" styleClass="pro-cards-list" VBox.vgrow="ALWAYS"/>
+        </VBox>
+    </center>
+
+    <!-- Footer -->
+    <bottom>
+        <HBox alignment="CENTER_LEFT" spacing="10"
+              style="-fx-background-color: #16162e; -fx-padding: 16 32; -fx-border-color: #2d2d4e; -fx-border-width: 1 0 0 0;">
+            <Label fx:id="lbStatus" styleClass="pro-hint" text=""/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Button onAction="#actualiser" styleClass="pro-btn-secondary" text="↻  Actualiser"/>
+            <Button onAction="#enregistrer" styleClass="pro-btn-primary" text="💾  Enregistrer"/>
+        </HBox>
+    </bottom>
+</BorderPane>

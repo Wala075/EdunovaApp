@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.CheckBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="controllers.TeacherController"
+      spacing="16">
+    <padding><Insets top="10" right="0" bottom="10" left="0"/></padding>
+
+    <Label text="Gestion des enseignants" styleClass="section-subtitle"/>
+
+    <!-- ===================== FORMULAIRE ===================== -->
+    <VBox styleClass="card, card-purple" spacing="12">
+        <Label text="Ajouter / Modifier un enseignant" styleClass="card-title"/>
+
+        <GridPane hgap="14" vgap="10">
+            <columnConstraints>
+                <ColumnConstraints minWidth="160" prefWidth="220" hgrow="SOMETIMES"/>
+                <ColumnConstraints minWidth="160" prefWidth="220" hgrow="SOMETIMES"/>
+                <ColumnConstraints minWidth="160" prefWidth="220" hgrow="SOMETIMES"/>
+                <ColumnConstraints minWidth="160" prefWidth="220" hgrow="SOMETIMES"/>
+            </columnConstraints>
+            <rowConstraints>
+                <RowConstraints/><RowConstraints/>
+                <RowConstraints/><RowConstraints/>
+                <RowConstraints/><RowConstraints/>
+            </rowConstraints>
+
+            <Label text="Nom *" styleClass="field-label" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+            <TextField fx:id="tfNom" promptText="Ex: Dupont"
+                       GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+
+            <Label text="Prénom *" styleClass="field-label" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+            <TextField fx:id="tfPrenom" promptText="Ex: Marie"
+                       GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+            <Label text="Email" styleClass="field-label" GridPane.rowIndex="0" GridPane.columnIndex="2"/>
+            <TextField fx:id="tfEmail" promptText="marie.dupont@ecole.fr"
+                       GridPane.rowIndex="1" GridPane.columnIndex="2"/>
+
+            <Label text="Téléphone" styleClass="field-label" GridPane.rowIndex="0" GridPane.columnIndex="3"/>
+            <TextField fx:id="tfTelephone" promptText="06 00 00 00 00"
+                       GridPane.rowIndex="1" GridPane.columnIndex="3"/>
+
+            <Label text="Spécialité" styleClass="field-label" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+            <TextField fx:id="tfSpecialite" promptText="Ex: Mathématiques"
+                       GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+
+            <Label text="Diplôme" styleClass="field-label" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+            <TextField fx:id="tfDiplome" promptText="Ex: Master 2"
+                       GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+
+            <Label text="Date d'embauche (YYYY-MM-DD)" styleClass="field-label"
+                   GridPane.rowIndex="2" GridPane.columnIndex="2"/>
+            <TextField fx:id="tfDateEmbauche" promptText="2024-09-01"
+                       GridPane.rowIndex="3" GridPane.columnIndex="2"/>
+
+            <Label text="Statut" styleClass="field-label" GridPane.rowIndex="2" GridPane.columnIndex="3"/>
+            <CheckBox fx:id="cbActif" text="Actif" selected="true"
+                      GridPane.rowIndex="3" GridPane.columnIndex="3"
+                      style="-fx-text-fill: #a8a8c0;"/>
+        </GridPane>
+
+        <HBox spacing="10" alignment="CENTER_LEFT">
+            <Button text="+ Ajouter"     styleClass="btn-primary"   onAction="#onAjouter"/>
+            <Button text="Modifier"      styleClass="btn-outline"   onAction="#onModifier"/>
+            <Button text="Supprimer"     styleClass="btn-danger"    onAction="#onSupprimer"/>
+            <Button text="Réinitialiser" styleClass="btn-secondary" onAction="#onReset"/>
+        </HBox>
+    </VBox>
+
+    <!-- ===================== SEARCH + TABLE ===================== -->
+    <VBox styleClass="card" spacing="10">
+        <HBox spacing="10" alignment="CENTER_LEFT">
+            <Label text="Liste des enseignants" styleClass="card-title"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <TextField fx:id="tfSearch" promptText="Rechercher (nom, email, spécialité...)"
+                       prefWidth="320" styleClass="search-field"/>
+            <Button text="Rechercher" styleClass="btn-primary"   onAction="#onChercher"/>
+            <Button text="Tout"       styleClass="btn-secondary" onAction="#onAfficherTout"/>
+        </HBox>
+
+        <TableView fx:id="table" prefHeight="400">
+            <columns>
+                <TableColumn fx:id="colId"           text="ID"         prefWidth="50"/>
+                <TableColumn fx:id="colNom"          text="Nom"        prefWidth="130"/>
+                <TableColumn fx:id="colPrenom"       text="Prénom"     prefWidth="130"/>
+                <TableColumn fx:id="colEmail"        text="Email"      prefWidth="200"/>
+                <TableColumn fx:id="colTelephone"    text="Téléphone"  prefWidth="120"/>
+                <TableColumn fx:id="colSpecialite"   text="Spécialité" prefWidth="150"/>
+                <TableColumn fx:id="colDiplome"      text="Diplôme"    prefWidth="120"/>
+                <TableColumn fx:id="colDateEmbauche" text="Embauche"   prefWidth="100"/>
+                <TableColumn fx:id="colActif"        text="Statut"     prefWidth="90"/>
+            </columns>
+        </TableView>
+    </VBox>
+</VBox>

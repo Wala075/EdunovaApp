@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ListCell?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.layout.FlowPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<ScrollPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="Edunova.Controller.Cours.QuizStudentController"
+            fitToWidth="true" hbarPolicy="NEVER"
+            style="-fx-background-color: transparent; -fx-background: transparent;">
+
+<VBox spacing="22">
+    <padding><Insets top="10" right="4" bottom="30" left="0"/></padding>
+
+    <!-- Header -->
+    <HBox alignment="CENTER_LEFT" spacing="14">
+        <VBox spacing="4" HBox.hgrow="ALWAYS">
+            <Label text="🎓 Mes quiz"
+                   style="-fx-font-size: 24; -fx-font-weight: bold; -fx-text-fill: white;"/>
+            <Label text="Quiz disponibles dans les cours de votre classe"
+                   style="-fx-font-size: 12; -fx-text-fill: #a8a8c0;"/>
+        </VBox>
+        <Label text="Je suis :" styleClass="field-label"/>
+        <ComboBox fx:id="cbStudent" prefWidth="260"/>
+    </HBox>
+
+    <!-- 3 stats -->
+    <HBox spacing="16">
+        <VBox alignment="CENTER_LEFT" spacing="8" HBox.hgrow="ALWAYS"
+              style="-fx-background-color: rgba(99,102,241,0.08);
+                     -fx-background-radius: 14; -fx-padding: 18 22;
+                     -fx-border-color: rgba(99,102,241,0.25); -fx-border-radius: 14; -fx-border-width: 1;">
+            <HBox alignment="CENTER_LEFT" spacing="10">
+                <StackPane style="-fx-background-color: rgba(99,102,241,0.18);
+                                   -fx-background-radius: 10;
+                                   -fx-min-width: 40; -fx-min-height: 40;
+                                   -fx-max-width: 40; -fx-max-height: 40;"
+                           alignment="CENTER">
+                    <Label text="📚" style="-fx-font-size: 18;"/>
+                </StackPane>
+                <VBox spacing="2">
+                    <Label text="Quiz disponibles" style="-fx-font-size: 11; -fx-text-fill: #8a8aa3;"/>
+                    <Label fx:id="lblStatDispo" text="0"
+                           style="-fx-font-size: 26; -fx-font-weight: bold; -fx-text-fill: #818cf8;"/>
+                </VBox>
+            </HBox>
+        </VBox>
+
+        <VBox alignment="CENTER_LEFT" spacing="8" HBox.hgrow="ALWAYS"
+              style="-fx-background-color: rgba(16,185,129,0.08);
+                     -fx-background-radius: 14; -fx-padding: 18 22;
+                     -fx-border-color: rgba(16,185,129,0.25); -fx-border-radius: 14; -fx-border-width: 1;">
+            <HBox alignment="CENTER_LEFT" spacing="10">
+                <StackPane style="-fx-background-color: rgba(16,185,129,0.18);
+                                   -fx-background-radius: 10;
+                                   -fx-min-width: 40; -fx-min-height: 40;
+                                   -fx-max-width: 40; -fx-max-height: 40;"
+                           alignment="CENTER">
+                    <Label text="✅" style="-fx-font-size: 18;"/>
+                </StackPane>
+                <VBox spacing="2">
+                    <Label text="Tentatives" style="-fx-font-size: 11; -fx-text-fill: #8a8aa3;"/>
+                    <Label fx:id="lblStatTentatives" text="0"
+                           style="-fx-font-size: 26; -fx-font-weight: bold; -fx-text-fill: #34d399;"/>
+                </VBox>
+            </HBox>
+        </VBox>
+
+        <VBox alignment="CENTER_LEFT" spacing="8" HBox.hgrow="ALWAYS"
+              style="-fx-background-color: rgba(245,158,11,0.08);
+                     -fx-background-radius: 14; -fx-padding: 18 22;
+                     -fx-border-color: rgba(245,158,11,0.25); -fx-border-radius: 14; -fx-border-width: 1;">
+            <HBox alignment="CENTER_LEFT" spacing="10">
+                <StackPane style="-fx-background-color: rgba(245,158,11,0.18);
+                                   -fx-background-radius: 10;
+                                   -fx-min-width: 40; -fx-min-height: 40;
+                                   -fx-max-width: 40; -fx-max-height: 40;"
+                           alignment="CENTER">
+                    <Label text="🏆" style="-fx-font-size: 18;"/>
+                </StackPane>
+                <VBox spacing="2">
+                    <Label text="Score moyen" style="-fx-font-size: 11; -fx-text-fill: #8a8aa3;"/>
+                    <Label fx:id="lblStatMoyenne" text="—"
+                           style="-fx-font-size: 26; -fx-font-weight: bold; -fx-text-fill: #fbbf24;"/>
+                </VBox>
+            </HBox>
+        </VBox>
+    </HBox>
+
+    <!-- Section Quiz disponibles (cards) -->
+    <Label text="📖 Quiz à passer"
+           style="-fx-font-size: 18; -fx-font-weight: bold; -fx-text-fill: white;"/>
+
+    <FlowPane fx:id="cardsContainer" hgap="16" vgap="16" prefWrapLength="900"/>
+
+    <Label fx:id="lblEmpty" text="📭 Aucun quiz disponible pour votre classe."
+           style="-fx-font-size: 13; -fx-text-fill: #a8a8c0; -fx-padding: 20;"
+           visible="false"/>
+
+    <!-- Section Mes tentatives (table compacte) -->
+    <VBox styleClass="card" spacing="10">
+        <Label text="📊 Mes tentatives" styleClass="card-title"/>
+        <TableView fx:id="tableAttempts" prefHeight="220">
+            <columns>
+                <TableColumn fx:id="colAttQuiz"   text="Quiz"     prefWidth="240"/>
+                <TableColumn fx:id="colAttDate"   text="Date"     prefWidth="180"/>
+                <TableColumn fx:id="colAttScore"  text="Score"    prefWidth="100"/>
+                <TableColumn fx:id="colAttPct"    text="Taux"     prefWidth="100"/>
+                <TableColumn fx:id="colAttDuree"  text="Durée"    prefWidth="100"/>
+            </columns>
+        </TableView>
+    </VBox>
+
+</VBox>
+</ScrollPane>
