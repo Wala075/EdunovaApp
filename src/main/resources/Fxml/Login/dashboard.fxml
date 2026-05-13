@@ -1,0 +1,607 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.FlowPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane fx:id="rootPane"
+            prefHeight="760"
+            prefWidth="1280"
+            stylesheets="@dashboard.css"
+            styleClass="root-dark"
+            xmlns="http://javafx.com/javafx/17"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="Edunova.Controller.user.DashboardController">
+
+    <!-- ══════════════ SIDEBAR ══════════════ -->
+    <left>
+        <VBox fx:id="sidebar" prefWidth="260" styleClass="pro-sidebar">
+
+            <!-- LOGO -->
+            <VBox alignment="CENTER" spacing="2"
+                  style="-fx-padding: 28 20 20 20;">
+                <Label fx:id="lblLogo"
+                       styleClass="pro-logo"
+                       text="EduNova"/>
+
+                <Label fx:id="lblLogoSub"
+                       styleClass="pro-logo-sub"
+                       text="Application de gestion scolaire"/>
+            </VBox>
+
+            <Region styleClass="pro-sep"/>
+
+            <!-- USER -->
+            <VBox alignment="CENTER"
+                  spacing="5"
+                  style="-fx-padding: 18 15;">
+
+                <StackPane fx:id="avatarPane"
+                           alignment="CENTER"
+                           styleClass="pro-avatar">
+
+                    <Label fx:id="lblAvatarInitiales"
+                           styleClass="pro-avatar-text"
+                           text="W"/>
+                </StackPane>
+
+                <Label fx:id="lblUserNom"
+                       styleClass="pro-user-name"
+                       text="Walaeddine"/>
+
+                <Label fx:id="lblUserRole"
+                       styleClass="pro-user-role"
+                       text="Administrateur"/>
+            </VBox>
+
+            <Region styleClass="pro-sep"/>
+
+            <!-- MENU -->
+            <VBox spacing="4"
+                  style="-fx-padding: 16 12;">
+
+                <Button fx:id="btnMenuDashboard"
+                        maxWidth="Infinity"
+                        onAction="#handleMenuDashboard"
+                        styleClass="pro-menu-active"
+                        text="🏠     Tableau de bord"/>
+
+                <Button fx:id="btnMenuUsers"
+                        maxWidth="Infinity"
+                        onAction="#handleMenuUsers"
+                        styleClass="pro-menu"
+                        text="👥     Utilisateurs"/>
+
+                <Button fx:id="btnMenuEtudiants"
+                        maxWidth="Infinity"
+                        onAction="#handleMenuEtudiants"
+                        styleClass="pro-menu"
+                        text="🎓     Étudiants"/>
+
+                <Button fx:id="btnMenuEnseignants"
+                        maxWidth="Infinity"
+                        onAction="#handleMenuEnseignants"
+                        styleClass="pro-menu"
+                        text="👨‍🏫     Enseignants"/>
+
+                <Button fx:id="btnMenuClasses"
+                        maxWidth="Infinity"
+                        onAction="#handleMenuClasses"
+                        styleClass="pro-menu"
+                        text="🏫     Classes"/>
+
+                <Button fx:id="btnMenuEvenement"
+                        maxWidth="Infinity"
+                        onAction="#handleMenuEvenement"
+                        styleClass="pro-menu"
+                        text="📅     Événements"/>
+
+                <Button fx:id="btnMenuForum"
+                        maxWidth="Infinity"
+                        onAction="#handleMenuForum"
+                        styleClass="pro-menu"
+                        text="💬     Forum"/>
+
+                <Button fx:id="btnMenuNotes"
+                        maxWidth="Infinity"
+                        onAction="#handleMenuNotes"
+                        styleClass="pro-menu"
+                        text="📝     Notes"/>
+
+                <Button fx:id="btnMenuCours"
+                        maxWidth="Infinity"
+                        onAction="#handleMenuCours"
+                        styleClass="pro-menu"
+                        text="📚     Cours"/>
+
+            </VBox>
+
+            <Region VBox.vgrow="ALWAYS"/>
+
+            <!-- BOTTOM -->
+            <VBox spacing="10"
+                  style="-fx-padding: 12 14 22 14;">
+
+                <HBox alignment="CENTER_LEFT"
+                      spacing="10">
+
+                    <Label styleClass="pro-theme-label"
+                           text="🌓  Mode"/>
+
+                    <Region HBox.hgrow="ALWAYS"/>
+
+                    <Button fx:id="btnToggleTheme"
+                            onAction="#handleToggleTheme"
+                            styleClass="pro-theme-btn"
+                            text="Light"/>
+                </HBox>
+
+                <Button fx:id="btnDeconnexion"
+                        maxWidth="Infinity"
+                        onAction="#handleDeconnexion"
+                        styleClass="pro-logout"
+                        text="🚪    Déconnexion"/>
+            </VBox>
+        </VBox>
+    </left>
+
+    <!-- ══════════════ MAIN CONTENT ══════════════ -->
+    <center>
+
+        <VBox fx:id="mainContent"
+              styleClass="pro-main">
+
+            <!-- NAVBAR -->
+            <HBox alignment="CENTER_LEFT"
+                  spacing="14"
+                  styleClass="pro-navbar">
+
+                <VBox spacing="2">
+                    <Label fx:id="lblPageTitre"
+                           styleClass="pro-page-title"
+                           text="Tableau de bord"/>
+
+                    <Label fx:id="lblPageSousTitre"
+                           styleClass="pro-page-sub"
+                           text="Gestion scolaire intelligente"/>
+                </VBox>
+
+                <Region HBox.hgrow="ALWAYS"/>
+
+                <TextField fx:id="txtRechercheGlobal"
+                           prefWidth="240"
+                           promptText="🔍  Rechercher..."
+                           styleClass="pro-search"/>
+
+                <Label fx:id="lblDateHeure"
+                       styleClass="pro-date"
+                       text="—"/>
+            </HBox>
+
+            <Region styleClass="pro-sep-h"/>
+
+            <!-- STACK PAGES -->
+            <StackPane VBox.vgrow="ALWAYS">
+
+                <!-- ══════════════ DASHBOARD PAGE ══════════════ -->
+                <ScrollPane fx:id="pageDashboard"
+                            fitToWidth="true"
+                            hbarPolicy="NEVER"
+                            styleClass="pro-scroll">
+
+                    <VBox spacing="22"
+                          style="-fx-padding: 26 28 30 28;">
+
+                        <!-- TITRE -->
+                        <VBox spacing="4">
+                            <Label styleClass="pro-section-title"
+                                   text="Vue d'ensemble"/>
+
+                            <Label styleClass="pro-section-sub"
+                                   text="Statistiques et activité récente"/>
+                        </VBox>
+
+                        <!-- STATS -->
+                        <HBox spacing="16">
+
+                            <!-- USERS -->
+                            <VBox styleClass="pro-stat-card,pro-stat-violet"
+                                  HBox.hgrow="ALWAYS">
+
+                                <HBox alignment="CENTER_LEFT"
+                                      spacing="12">
+
+                                    <StackPane styleClass="pro-stat-icon,pro-stat-icon-violet">
+                                        <Label text="👥"
+                                               styleClass="pro-stat-emoji"/>
+                                    </StackPane>
+
+                                    <VBox>
+                                        <Label styleClass="pro-stat-label"
+                                               text="Utilisateurs"/>
+
+                                        <Label fx:id="lblTotalUsers"
+                                               styleClass="pro-stat-value,pro-violet-text"
+                                               text="0"/>
+                                    </VBox>
+                                </HBox>
+
+                                <Label styleClass="pro-stat-foot,pro-violet-text"
+                                       text="Comptes enregistrés"/>
+                            </VBox>
+
+                            <!-- ADMINS -->
+                            <VBox styleClass="pro-stat-card,pro-stat-blue"
+                                  HBox.hgrow="ALWAYS">
+
+                                <HBox alignment="CENTER_LEFT"
+                                      spacing="12">
+
+                                    <StackPane styleClass="pro-stat-icon,pro-stat-icon-blue">
+                                        <Label text="🛡️"
+                                               styleClass="pro-stat-emoji"/>
+                                    </StackPane>
+
+                                    <VBox>
+                                        <Label styleClass="pro-stat-label"
+                                               text="Administrateurs"/>
+
+                                        <Label fx:id="lblTotalAdmins"
+                                               styleClass="pro-stat-value,pro-blue-text"
+                                               text="0"/>
+                                    </VBox>
+                                </HBox>
+
+                                <Label styleClass="pro-stat-foot,pro-blue-text"
+                                       text="Accès complet"/>
+                            </VBox>
+
+                            <!-- TEACHERS -->
+                            <VBox styleClass="pro-stat-card,pro-stat-green"
+                                  HBox.hgrow="ALWAYS">
+
+                                <HBox alignment="CENTER_LEFT"
+                                      spacing="12">
+
+                                    <StackPane styleClass="pro-stat-icon,pro-stat-icon-green">
+                                        <Label text="👨‍🏫"
+                                               styleClass="pro-stat-emoji"/>
+                                    </StackPane>
+
+                                    <VBox>
+                                        <Label styleClass="pro-stat-label"
+                                               text="Enseignants"/>
+
+                                        <Label fx:id="lblTotalEnseignants"
+                                               styleClass="pro-stat-value,pro-green-text"
+                                               text="0"/>
+                                    </VBox>
+                                </HBox>
+
+                                <Label styleClass="pro-stat-foot,pro-green-text"
+                                       text="Corps enseignant"/>
+                            </VBox>
+
+                            <!-- STUDENTS -->
+                            <VBox styleClass="pro-stat-card,pro-stat-red"
+                                  HBox.hgrow="ALWAYS">
+
+                                <HBox alignment="CENTER_LEFT"
+                                      spacing="12">
+
+                                    <StackPane styleClass="pro-stat-icon,pro-stat-icon-red">
+                                        <Label text="🎓"
+                                               styleClass="pro-stat-emoji"/>
+                                    </StackPane>
+
+                                    <VBox>
+                                        <Label styleClass="pro-stat-label"
+                                               text="Étudiants"/>
+
+                                        <Label fx:id="lblTotalEtudiants"
+                                               styleClass="pro-stat-value,pro-red-text"
+                                               text="0"/>
+                                    </VBox>
+                                </HBox>
+
+                                <Label styleClass="pro-stat-foot,pro-red-text"
+                                       text="Inscrits actifs"/>
+                            </VBox>
+
+                        </HBox>
+
+                        <!-- AI STATS -->
+                        <VBox spacing="16"
+                              styleClass="pro-card-block">
+
+                            <VBox spacing="2">
+                                <Label styleClass="pro-block-title"
+                                       text="📊 Analyse Académique"/>
+
+                                <Label styleClass="pro-block-sub"
+                                       text="Insights et statistiques IA"/>
+                            </VBox>
+
+                            <VBox spacing="12">
+
+                                <VBox spacing="5">
+                                    <Label styleClass="pro-mat-title"
+                                           text="Performance des Classes"/>
+
+                                    <Label fx:id="lblAIStat1Content"
+                                           styleClass="pro-mat-sub"
+                                           text="Chargement..."/>
+                                </VBox>
+
+                                <Region styleClass="pro-sep"/>
+
+                                <VBox spacing="5">
+                                    <Label styleClass="pro-mat-title"
+                                           text="Taux d'Assiduité"/>
+
+                                    <Label fx:id="lblAIStat2Content"
+                                           styleClass="pro-mat-sub"
+                                           text="Chargement..."/>
+                                </VBox>
+
+                                <Region styleClass="pro-sep"/>
+
+                                <VBox spacing="5">
+                                    <Label styleClass="pro-mat-title"
+                                           text="Analyse des Notes"/>
+
+                                    <Label fx:id="lblAIStat3Content"
+                                           styleClass="pro-mat-sub"
+                                           text="Chargement..."/>
+                                </VBox>
+
+                            </VBox>
+                        </VBox>
+
+                        <!-- QUICK ACTIONS -->
+                        <HBox spacing="16">
+
+                            <VBox styleClass="pro-card-block"
+                                  HBox.hgrow="ALWAYS">
+
+                                <Label styleClass="pro-block-title"
+                                       text="Actions rapides"/>
+
+                                <Label styleClass="pro-block-sub"
+                                       text="Accès rapide aux fonctionnalités"
+                                       style="-fx-padding: 0 0 14 0;"/>
+
+                                <VBox spacing="10">
+
+                                    <Button maxWidth="Infinity"
+                                            onAction="#handleAjouterUser"
+                                            styleClass="pro-action-primary"
+                                            text="➕    Ajouter un utilisateur"/>
+
+                                    <Button maxWidth="Infinity"
+                                            onAction="#handleMenuEtudiants"
+                                            styleClass="pro-action-secondary"
+                                            text="🎓    Gérer les étudiants"/>
+
+                                    <Button maxWidth="Infinity"
+                                            onAction="#handleMenuForum"
+                                            styleClass="pro-action-danger"
+                                            text="💬    Ouvrir le forum"/>
+                                </VBox>
+                            </VBox>
+
+                            <!-- LAST USERS -->
+                            <VBox styleClass="pro-card-block"
+                                  HBox.hgrow="ALWAYS">
+
+                                <HBox alignment="CENTER_LEFT">
+
+                                    <VBox>
+                                        <Label styleClass="pro-block-title"
+                                               text="Derniers utilisateurs"/>
+
+                                        <Label styleClass="pro-block-sub"
+                                               text="Comptes récemment ajoutés"/>
+                                    </VBox>
+
+                                    <Region HBox.hgrow="ALWAYS"/>
+
+                                    <Button onAction="#handleMenuUsers"
+                                            styleClass="pro-theme-btn"
+                                            text="Voir tous"/>
+                                </HBox>
+
+                                <FlowPane fx:id="flowDerniers"
+                                          hgap="12"
+                                          vgap="12"
+                                          style="-fx-padding: 15 0 0 0;"/>
+                            </VBox>
+
+                        </HBox>
+
+                    </VBox>
+                </ScrollPane>
+
+                <!-- ══════════════ USERS PAGE ══════════════ -->
+                <VBox fx:id="pageUsers"
+                      managed="false"
+                      visible="false"
+                      spacing="15"
+                      style="-fx-padding: 25;">
+
+                    <VBox spacing="4">
+                        <Label styleClass="pro-section-title"
+                               text="Gestion des Utilisateurs"/>
+
+                        <Label styleClass="pro-section-sub"
+                               text="Ajouter, modifier et supprimer des comptes"/>
+                    </VBox>
+
+                    <HBox alignment="CENTER_LEFT"
+                          spacing="12">
+
+                        <TextField fx:id="txtRecherche"
+                                   prefWidth="280"
+                                   promptText="🔍 Rechercher..."/>
+
+                        <Button onAction="#handleRecherche"
+                                styleClass="pro-action-primary"
+                                text="Rechercher"/>
+
+                        <Button onAction="#handleActualiser"
+                                styleClass="pro-action-secondary"
+                                text="Actualiser"/>
+
+                        <Region HBox.hgrow="ALWAYS"/>
+
+                        <Button onAction="#handleAjouterUser"
+                                styleClass="pro-action-danger"
+                                text="+ Ajouter"/>
+                    </HBox>
+
+                    <Label fx:id="lblCompteurUsers"
+                           styleClass="pro-section-sub"
+                           text="0 utilisateur(s)"/>
+
+                    <ScrollPane fitToWidth="true"
+                                VBox.vgrow="ALWAYS">
+
+                        <FlowPane fx:id="flowCartes"
+                                  hgap="15"
+                                  vgap="15"
+                                  style="-fx-padding: 5;"/>
+                    </ScrollPane>
+
+                </VBox>
+
+                <!-- ══════════════ ETUDIANTS PAGE ══════════════ -->
+                <VBox fx:id="pageEtudiants"
+                      managed="false"
+                      visible="false"
+                      spacing="15"
+                      style="-fx-padding: 25;">
+
+                    <VBox spacing="4">
+                        <Label styleClass="pro-section-title"
+                               text="Gestion des Étudiants"/>
+                        <Label styleClass="pro-section-sub"
+                               text="Liste et statistiques des étudiants"/>
+                    </VBox>
+
+                    <!-- Stats étudiants -->
+                    <HBox fx:id="statsEtudiantsPanel" spacing="14"/>
+
+                    <HBox alignment="CENTER_LEFT" spacing="12">
+                        <TextField fx:id="txtRechercheEtudiants"
+                                   prefWidth="280"
+                                   promptText="🔍 Rechercher un étudiant..."/>
+                        <Button onAction="#handleRechercheEtudiants"
+                                styleClass="pro-action-primary"
+                                text="Rechercher"/>
+                        <Button onAction="#handleActualiserEtudiants"
+                                styleClass="pro-action-secondary"
+                                text="Actualiser"/>
+                        <Region HBox.hgrow="ALWAYS"/>
+                    </HBox>
+
+                    <Label fx:id="lblCompteurEtudiants"
+                           styleClass="pro-section-sub"
+                           text="0 étudiant(s)"/>
+
+                    <ScrollPane fitToWidth="true" VBox.vgrow="ALWAYS">
+                        <FlowPane fx:id="flowEtudiants"
+                                  hgap="15" vgap="15"
+                                  style="-fx-padding: 5;"/>
+                    </ScrollPane>
+                </VBox>
+
+                <!-- ══════════════ ENSEIGNANTS PAGE ══════════════ -->
+                <VBox fx:id="pageEnseignants"
+                      managed="false"
+                      visible="false"
+                      spacing="15"
+                      style="-fx-padding: 25;">
+
+                    <VBox spacing="4">
+                        <Label styleClass="pro-section-title"
+                               text="Gestion des Enseignants"/>
+                        <Label styleClass="pro-section-sub"
+                               text="Liste et statistiques des enseignants"/>
+                    </VBox>
+
+                    <!-- Stats enseignants -->
+                    <HBox fx:id="statsEnseignantsPanel" spacing="14"/>
+
+                    <HBox alignment="CENTER_LEFT" spacing="12">
+                        <TextField fx:id="txtRechercheEnseignants"
+                                   prefWidth="280"
+                                   promptText="🔍 Rechercher un enseignant..."/>
+                        <Button onAction="#handleRechercheEnseignants"
+                                styleClass="pro-action-primary"
+                                text="Rechercher"/>
+                        <Button onAction="#handleActualiserEnseignants"
+                                styleClass="pro-action-secondary"
+                                text="Actualiser"/>
+                        <Region HBox.hgrow="ALWAYS"/>
+                    </HBox>
+
+                    <Label fx:id="lblCompteurEnseignants"
+                           styleClass="pro-section-sub"
+                           text="0 enseignant(s)"/>
+
+                    <ScrollPane fitToWidth="true" VBox.vgrow="ALWAYS">
+                        <FlowPane fx:id="flowEnseignants"
+                                  hgap="15" vgap="15"
+                                  style="-fx-padding: 5;"/>
+                    </ScrollPane>
+                </VBox>
+
+                <!-- ══════════════ EVENEMENT PAGE ══════════════ -->
+                <VBox fx:id="pageEvenement"
+                      managed="false"
+                      visible="false"
+                      spacing="15"
+                      style="-fx-padding: 25;">
+
+                    <VBox spacing="4">
+                        <Label styleClass="pro-section-title"
+                               text="Événements"/>
+                        <Label styleClass="pro-section-sub"
+                               text="Calendrier et événements scolaires"/>
+                    </VBox>
+
+                    <Label styleClass="pro-section-sub"
+                           text="Module bientôt disponible..."
+                           style="-fx-padding: 40 0;"/>
+                </VBox>
+
+                <!-- ══════════════ FORUM PAGE ══════════════ -->
+                <VBox fx:id="pageForum"
+                      managed="false"
+                      visible="false"
+                      spacing="15"
+                      style="-fx-padding: 25;">
+
+                    <VBox spacing="4">
+                        <Label styleClass="pro-section-title"
+                               text="Forum"/>
+                        <Label styleClass="pro-section-sub"
+                               text="Discussions et échanges"/>
+                    </VBox>
+
+                    <Label styleClass="pro-section-sub"
+                           text="Module bientôt disponible..."
+                           style="-fx-padding: 40 0;"/>
+                </VBox>
+
+            </StackPane>
+        </VBox>
+    </center>
+</BorderPane>

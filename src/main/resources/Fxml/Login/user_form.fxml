@@ -1,0 +1,238 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.CheckBox?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.PasswordField?>
+<?import javafx.scene.control.ProgressIndicator?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox spacing="14" prefWidth="500"
+      style="-fx-background-color: #ffffff; -fx-padding: 32;
+             -fx-background-radius: 12;"
+      xmlns="http://javafx.com/javafx/21"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="Edunova.Controller.user.UserFormController">
+
+    <!-- Titre simple -->
+    <Label fx:id="lblTitreForm" text="Ajouter un utilisateur"
+           style="-fx-font-size: 22; -fx-font-weight: bold;
+                  -fx-text-fill: #1e293b;
+                  -fx-padding: 0 0 8 0;"/>
+
+    <!-- Nom / Prenom -->
+    <HBox spacing="14">
+        <VBox HBox.hgrow="ALWAYS" spacing="5">
+            <Label text="Nom *"
+                   style="-fx-text-fill: #475569; -fx-font-size: 12;
+                          -fx-font-weight: 500;"/>
+            <TextField fx:id="txtNom" promptText="Nom de famille"
+                       style="-fx-background-color: #ffffff;
+                              -fx-text-fill: #1e293b;
+                              -fx-prompt-text-fill: #cbd5e1;
+                              -fx-background-radius: 6;
+                              -fx-padding: 10 12;
+                              -fx-border-color: #d1d5db;
+                              -fx-border-radius: 6;
+                              -fx-border-width: 1;
+                              -fx-font-size: 13;
+                              -fx-focus-color: transparent;
+                              -fx-faint-focus-color: transparent;"/>
+            <Label fx:id="errNom" text=""
+                   style="-fx-text-fill: #ef4444; -fx-font-size: 11;"/>
+        </VBox>
+        <VBox HBox.hgrow="ALWAYS" spacing="5">
+            <Label text="Prénom *"
+                   style="-fx-text-fill: #475569; -fx-font-size: 12;
+                          -fx-font-weight: 500;"/>
+            <TextField fx:id="txtPrenom" promptText="Prénom"
+                       style="-fx-background-color: #ffffff;
+                              -fx-text-fill: #1e293b;
+                              -fx-prompt-text-fill: #cbd5e1;
+                              -fx-background-radius: 6;
+                              -fx-padding: 10 12;
+                              -fx-border-color: #d1d5db;
+                              -fx-border-radius: 6;
+                              -fx-border-width: 1;
+                              -fx-font-size: 13;
+                              -fx-focus-color: transparent;
+                              -fx-faint-focus-color: transparent;"/>
+            <Label fx:id="errPrenom" text=""
+                   style="-fx-text-fill: #ef4444; -fx-font-size: 11;"/>
+        </VBox>
+    </HBox>
+
+    <!-- Email -->
+    <VBox spacing="5">
+        <Label text="Adresse Email *"
+               style="-fx-text-fill: #475569; -fx-font-size: 12;
+                      -fx-font-weight: 500;"/>
+        <TextField fx:id="txtEmail" promptText="email@edunova.com"
+                   style="-fx-background-color: #ffffff;
+                          -fx-text-fill: #1e293b;
+                          -fx-prompt-text-fill: #cbd5e1;
+                          -fx-background-radius: 6;
+                          -fx-padding: 10 12;
+                          -fx-border-color: #d1d5db;
+                          -fx-border-radius: 6;
+                          -fx-border-width: 1;
+                          -fx-font-size: 13;
+                          -fx-focus-color: transparent;
+                          -fx-faint-focus-color: transparent;"/>
+        <Label fx:id="errEmail" text=""
+               style="-fx-text-fill: #ef4444; -fx-font-size: 11;"/>
+    </VBox>
+
+    <!-- Téléphone avec dropdown inline -->
+    <VBox spacing="5">
+        <Label text="Téléphone"
+               style="-fx-text-fill: #475569; -fx-font-size: 12;
+                      -fx-font-weight: 500;"/>
+        <HBox spacing="10" alignment="CENTER_LEFT">
+            <Button fx:id="btnPaysForm"
+                    text="🇹🇳  +216"
+                    onAction="#handleToggleDropdownForm"
+                    style="-fx-background-color: #ffffff;
+               -fx-text-fill: #7c3aed;
+               -fx-font-size: 13;
+               -fx-font-weight: 500;
+               -fx-background-radius: 6;
+               -fx-border-color: #d1d5db;
+               -fx-border-radius: 6;
+               -fx-border-width: 1;
+               -fx-padding: 10 12;
+               -fx-cursor: hand;
+               -fx-min-width: 110;"/>
+            <TextField fx:id="txtTelephone"
+                       HBox.hgrow="ALWAYS"
+                       promptText="22 123 456"
+                       style="-fx-background-color: #ffffff;
+                              -fx-text-fill: #1e293b;
+                              -fx-prompt-text-fill: #cbd5e1;
+                              -fx-background-radius: 6;
+                              -fx-padding: 10 12;
+                              -fx-border-color: #d1d5db;
+                              -fx-border-radius: 6;
+                              -fx-border-width: 1;
+                              -fx-font-size: 13;
+                              -fx-focus-color: transparent;
+                              -fx-faint-focus-color: transparent;"/>
+        </HBox>
+
+        <!-- Dropdown inline -->
+        <VBox fx:id="dropdownPaysForm"
+              visible="false" managed="false"
+              spacing="6"
+              style="-fx-background-color: #ffffff;
+                     -fx-background-radius: 8;
+                     -fx-border-color: #d1d5db;
+                     -fx-border-radius: 8;
+                     -fx-border-width: 1;
+                     -fx-padding: 10;
+                     -fx-effect: dropshadow(gaussian,
+                                 rgba(0,0,0,0.08),10,0,0,3);">
+            <TextField fx:id="txtRecherchePaysForm"
+                       promptText="🔍  Rechercher un pays..."
+                       style="-fx-background-color: #ffffff;
+                              -fx-text-fill: #1e293b;
+                              -fx-prompt-text-fill: #cbd5e1;
+                              -fx-background-radius: 6;
+                              -fx-padding: 8 10;
+                              -fx-border-color: #d1d5db;
+                              -fx-border-radius: 6;
+                              -fx-border-width: 1;
+                              -fx-font-size: 12;
+                              -fx-focus-color: transparent;
+                              -fx-faint-focus-color: transparent;"/>
+            <ScrollPane prefHeight="140" fitToWidth="true"
+                        style="-fx-background: transparent;
+                               -fx-background-color: transparent;
+                               -fx-border-color: transparent;">
+                <VBox fx:id="listePaysForm" spacing="2"/>
+            </ScrollPane>
+        </VBox>
+    </VBox>
+
+    <!-- Mot de passe -->
+    <VBox spacing="5">
+        <Label fx:id="lblMdpHint" text="Mot de passe *"
+               style="-fx-text-fill: #475569; -fx-font-size: 12;
+                      -fx-font-weight: 500;"/>
+        <PasswordField fx:id="txtPassword"
+                       promptText="Minimum 6 caractères"
+                       style="-fx-background-color: #ffffff;
+                              -fx-text-fill: #1e293b;
+                              -fx-prompt-text-fill: #cbd5e1;
+                              -fx-background-radius: 6;
+                              -fx-padding: 10 12;
+                              -fx-border-color: #d1d5db;
+                              -fx-border-radius: 6;
+                              -fx-border-width: 1;
+                              -fx-font-size: 13;
+                              -fx-focus-color: transparent;
+                              -fx-faint-focus-color: transparent;"/>
+        <Label fx:id="errPassword" text=""
+               style="-fx-text-fill: #ef4444; -fx-font-size: 11;"/>
+    </VBox>
+
+    <!-- Rôle + Actif -->
+    <HBox spacing="14" alignment="TOP_LEFT">
+        <VBox HBox.hgrow="ALWAYS" spacing="5">
+            <Label text="Rôle *"
+                   style="-fx-text-fill: #475569; -fx-font-size: 12;
+                          -fx-font-weight: 500;"/>
+            <ComboBox fx:id="cbRole" prefWidth="200"
+                      promptText="Sélectionner..."
+                      style="-fx-background-color: #ffffff;
+                             -fx-background-radius: 6;
+                             -fx-border-color: #d1d5db;
+                             -fx-border-radius: 6;
+                             -fx-border-width: 1;
+                             -fx-padding: 8;"/>
+            <Label fx:id="errRole" text=""
+                   style="-fx-text-fill: #ef4444; -fx-font-size: 11;"/>
+        </VBox>
+        <VBox spacing="5" alignment="TOP_LEFT">
+            <Label text="Statut"
+                   style="-fx-text-fill: #475569; -fx-font-size: 12;
+                          -fx-font-weight: 500;"/>
+            <CheckBox fx:id="chkActif" text="Compte actif"
+                      selected="true"
+                      style="-fx-text-fill: #1e293b;
+                             -fx-font-size: 12;"/>
+        </VBox>
+    </HBox>
+
+    <!-- Boutons d'action -->
+    <HBox spacing="10" alignment="CENTER_RIGHT"
+          style="-fx-padding: 10 0 0 0;">
+        <ProgressIndicator fx:id="progressIndicator"
+                           prefWidth="24" prefHeight="24"
+                           visible="false"
+                           style="-fx-accent: #7c3aed;"/>
+        <Button text="Annuler" onAction="#handleAnnuler"
+                style="-fx-background-color: #f3f4f6;
+                       -fx-text-fill: #6b7280;
+                       -fx-background-radius: 6;
+                       -fx-padding: 9 20;
+                       -fx-font-size: 13;
+                       -fx-font-weight: 500;
+                       -fx-border-color: #d1d5db;
+                       -fx-border-radius: 6;
+                       -fx-border-width: 1;
+                       -fx-cursor: hand;"/>
+        <Button fx:id="btnSauvegarder" text="Sauvegarder"
+                onAction="#handleSauvegarder"
+                style="-fx-background-color: #7c3aed;
+                       -fx-text-fill: white;
+                       -fx-font-weight: 500;
+                       -fx-background-radius: 6;
+                       -fx-padding: 9 20;
+                       -fx-font-size: 13;
+                       -fx-cursor: hand;"/>
+    </HBox>
+</VBox>
